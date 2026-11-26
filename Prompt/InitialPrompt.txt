@@ -1,0 +1,17 @@
+Ich möchte ein Python Programm erstellen, welches mit eine Abbildung ähnlich der angehangenen Erstellt. In der Abbildung soll die Entwicklung wichtiger Wirtschaftler Indikatoren und Aktien Indexe zwischen 2006 und 2026 dargestellt sein. Ziel soll es sein ein Verkaufbares Endprodukt zu erstellen. Gleichzeitig sollen wichtige politische/wirtschaftliche Ereignisse die eine Auswirkung auf die genannten Indizes/Indikatoren hatten mit einem kurzen Text in der Nähe der Auswirkung beschrieben werden. 
+Erstelle ein Datenverzeichnis in welchem die Daten der Indikatoren in einzelnen Dateien gesammelt werden, nutze wenn möglich für die Daten öffentlich zugängliche und kostenlose APIs. Nehme wenn möglich die Tagesend oder Durchschnittskurse. 
+Es soll möglich sein neben den US- und weltmarktdaten auch für andere Versionen zu erstellen wo statt dem DAX der Verlauf eines anderen nationalen Indexes abgebildet ist. Die Sprache aller Eventtexte sowie die Eventtexte für den nationalen Index sollen verändert werden können. 
+
+
+Liste der Daten:
+EZB ZinssatZ
+FED Zinssatz
+2x-10y Spread 
+EUR/Dollar FX Rate
+Ölpreis
+Goldpreis 
+BTC PREIS 
+NASDAQ
+SP500
+EUROSTOCKS600
+DAX

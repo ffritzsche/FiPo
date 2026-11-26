@@ -1,0 +1,272 @@
+{
+  "ui": {
+    "title": "FINANZMÄRKTE & GELDPOLITIK",
+    "timespan": "2006 – 2026",
+    "subtitle": "Entwicklung zentraler Indikatoren und Aktienindizes · mit Schlaglichtern zu prägenden Ereignissen",
+    "as_of": "Datenstand:",
+    "national_pre": "Nationaler Index:",
+    "units": {
+      "pct": "%",
+      "pp": "Prozentpunkte",
+      "fx": "EUR/USD",
+      "usd_bbl": "USD/Barrel",
+      "usd_oz": "USD/oz",
+      "usd": "USD",
+      "points": "Punkte"
+    },
+    "panels": {
+      "ezb_rate": "EZB-Leitzins",
+      "fed_rate": "FED-Leitzins (effektiv)",
+      "us_2y10y": "US-Laufzeitspread 2J–10J",
+      "eur_usd": "EUR/USD",
+      "oil": "Rohöl (Brent)",
+      "gold": "Gold",
+      "btc": "Bitcoin",
+      "nasdaq": "NASDAQ Composite",
+      "sp500": "S&P 500",
+      "eurostoxx600": "EURO STOXX 600",
+      "national": "@NATIONAL@"
+    },
+    "crisis": {
+      "finanzkrise": "Finanzkrise",
+      "corona": "Corona-Schock",
+      "ukraine": "Ukraine-Krieg"
+    },
+    "footer_sources": "Datenquellen: Yahoo Finance · FRED® (Federal Reserve Bank of St. Louis) · EZB · Frankfurter (ECB-Referenzkurse)",
+    "footer_note": "Nur zu Informationszwecken – keine Anlageberatung. Wochenend- und Feiertagslücken je nach Quelle möglich.",
+    "footer_hint": "Gestrichelte Linien markieren prägende wirtschaftliche/politische Ereignisse.",
+    "footer_made": "Erstellt mit FinancePoster"
+  },
+  "events": [
+    {
+      "date": "2006-06-29",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y"],
+      "text": "Fed beendet Zinserhöhungszyklus"
+    },
+    {
+      "date": "2007-08-09",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "national", "eurostoxx600", "us_2y10y", "eur_usd"],
+      "text": "Subprime-Krise beginnt (BNP wird illiquide)"
+    },
+    {
+      "date": "2007-09-18",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y", "sp500"],
+      "text": "Fed leitet Zinssenkungen ein"
+    },
+    {
+      "date": "2008-03-16",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "us_2y10y"],
+      "text": "Rettung von Bear Stearns"
+    },
+    {
+      "date": "2008-09-15",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "us_2y10y", "gold", "oil", "eur_usd", "fed_rate"],
+      "text": "Lehman-Pleite: weltweite Panik"
+    },
+    {
+      "date": "2008-11-25",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y", "sp500"],
+      "text": "Fed startet QE1"
+    },
+    {
+      "date": "2008-12-16",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y"],
+      "text": "Fed erreicht die Nullzinsgrenze"
+    },
+    {
+      "date": "2009-03-09",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "gold", "btc"],
+      "text": "Tiefpunkt der Weltbörsen"
+    },
+    {
+      "date": "2010-05-10",
+      "panel": "eur_usd",
+      "panels": ["eur_usd", "eurostoxx600", "national", "ezb_rate"],
+      "text": "Griechenland-Rettungspaket"
+    },
+    {
+      "date": "2011-08-05",
+      "panel": "gold",
+      "panels": ["gold", "us_2y10y", "sp500"],
+      "text": "S&P entzieht den USA das AAA-Rating"
+    },
+    {
+      "date": "2012-07-26",
+      "panel": "eurostoxx600",
+      "panels": ["eurostoxx600", "national", "eur_usd", "us_2y10y"],
+      "text": "Draghi: »Whatever it takes«"
+    },
+    {
+      "date": "2013-06-19",
+      "panel": "us_2y10y",
+      "panels": ["us_2y10y", "sp500", "gold"],
+      "text": "Taper-Tantrum belastet die Märkte"
+    },
+    {
+      "date": "2014-11-27",
+      "panel": "oil",
+      "panels": ["oil"],
+      "text": "OPEC verzichtet auf Mengenkürzung: Ölpreisverfall"
+    },
+    {
+      "date": "2015-01-22",
+      "panel": "eurostoxx600",
+      "panels": ["eurostoxx600", "national", "eur_usd", "ezb_rate"],
+      "text": "EZB startet Anleihekäufe (QE)"
+    },
+    {
+      "date": "2015-08-24",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "btc"],
+      "text": "China-Schock: weltweiter Ausverkauf"
+    },
+    {
+      "date": "2015-12-16",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y", "sp500"],
+      "text": "Fed-Zinswende: erste Erhöhung seit 2006"
+    },
+    {
+      "date": "2016-06-24",
+      "panel": "eur_usd",
+      "panels": ["eur_usd", "eurostoxx600", "national", "us_2y10y", "sp500"],
+      "text": "Brexit: Briten stimmen für den Austritt"
+    },
+    {
+      "date": "2016-11-09",
+      "panel": "us_2y10y",
+      "panels": ["us_2y10y", "sp500", "nasdaq", "gold"],
+      "text": "US-Wahl: Trump-Sieg"
+    },
+    {
+      "date": "2017-12-17",
+      "panel": "btc",
+      "panels": ["btc"],
+      "text": "Bitcoin-Rallye erreicht Rekordhoch"
+    },
+    {
+      "date": "2018-07-06",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "btc", "us_2y10y"],
+      "text": "US-Zölle auf chinesische Waren"
+    },
+    {
+      "date": "2018-12-24",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "national", "btc"],
+      "text": "Ausverkauf zum Jahresende 2018"
+    },
+    {
+      "date": "2019-08-14",
+      "panel": "us_2y10y",
+      "panels": ["us_2y10y", "fed_rate", "sp500"],
+      "text": "Zinskurve invertiert erstmals seit 2007"
+    },
+    {
+      "date": "2020-03-09",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "oil", "gold", "btc", "us_2y10y", "eur_usd"],
+      "text": "Ölpreiskrieg + Corona-Crash"
+    },
+    {
+      "date": "2020-03-23",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "fed_rate", "us_2y10y", "btc", "gold"],
+      "text": "Fed verkündet unbegrenztes QE – Wende"
+    },
+    {
+      "date": "2020-04-20",
+      "panel": "oil",
+      "panels": ["oil"],
+      "text": "WTI-Future fällt erstmals ins Negative"
+    },
+    {
+      "date": "2021-11-10",
+      "panel": "btc",
+      "panels": ["btc", "us_2y10y", "sp500"],
+      "text": "Inflation steigt, Bitcoin auf Rekordhoch"
+    },
+    {
+      "date": "2022-02-24",
+      "panel": "oil",
+      "panels": ["oil", "gold", "eur_usd", "eurostoxx600", "national", "btc", "sp500"],
+      "text": "Russland greift die Ukraine an"
+    },
+    {
+      "date": "2022-03-16",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y", "btc", "sp500"],
+      "text": "Fed beginnt den Zinserhöhungszyklus"
+    },
+    {
+      "date": "2022-09-26",
+      "panel": "us_2y10y",
+      "panels": ["us_2y10y", "fed_rate", "national"],
+      "text": "Truss-Schock: UK-Minibudget"
+    },
+    {
+      "date": "2023-03-10",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "fed_rate", "us_2y10y"],
+      "text": "Silicon Valley Bank kollabiert"
+    },
+    {
+      "date": "2024-01-11",
+      "panel": "btc",
+      "panels": ["btc"],
+      "text": "US-Bitcoin-ETFs werden zugelassen"
+    },
+    {
+      "date": "2024-09-18",
+      "panel": "fed_rate",
+      "panels": ["fed_rate", "us_2y10y", "sp500", "btc"],
+      "text": "Fed senkt den Leitzins um 50 Basispunkte"
+    },
+    {
+      "date": "2024-11-06",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "btc", "gold", "us_2y10y"],
+      "text": "US-Wahl: Trump-Sieg beflügelt die Märkte"
+    },
+    {
+      "date": "2025-04-02",
+      "panel": "sp500",
+      "panels": ["sp500", "nasdaq", "eurostoxx600", "national", "gold", "btc", "eur_usd"],
+      "text": "»Liberation Day«: US-Zollschock"
+    }
+  ],
+  "national_events": [
+    {
+      "date": "2007-07-13",
+      "text": "DAX erreicht Vorkrisen-Rekord"
+    },
+    {
+      "date": "2008-10-24",
+      "text": "DAX rutscht im Börsenkrach unter 4.500 Punkte"
+    },
+    {
+      "date": "2015-03-16",
+      "text": "DAX durchbricht erstmals die 12.000 Punkte"
+    },
+    {
+      "date": "2015-09-22",
+      "text": "VW-Abgasskandal belastet die Aktienkurse"
+    },
+    {
+      "date": "2021-11-19",
+      "text": "DAX-Hausse: Scheitelpunkt der Zinsrally"
+    },
+    {
+      "date": "2025-02-27",
+      "text": "DAX-Rallye – neuer Rekordlauf"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "locale": "de",
+  "data_dir": "data",
+  "output_dir": "output",
+  "date_start": "2006-01-03",
+  "date_end": "2026-09-19",
+  "national_index": {
+    "symbol": "^GDAXI",
+    "name": "DAX"
+  },
+  "crisis_bands": [
+    { "start": "2007-08-09", "end": "2009-03-09", "label_key": "finanzkrise" },
+    { "start": "2020-02-24", "end": "2020-04-30", "label_key": "corona" },
+    { "start": "2022-02-24", "end": "2022-06-30", "label_key": "ukraine" }
+  ],
+  "output": {
+    "png_dpi": 200,
+    "fig_width": 16.0,
+    "fig_height": 22.0
+  },
+  "refresh": false
+}
