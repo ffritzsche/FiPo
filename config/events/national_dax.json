@@ -1,0 +1,180 @@
+{
+ "_doc": "Ereignisse des nationalen Index (immer an dessen Kurve verankert). Gleiche Level-Logik wie global.json. Texte in i18n/<sprache>/national_dax.json.",
+ "events": [
+  {
+   "id": "dax_6000_2006",
+   "date": "2006-04-03",
+   "level": 3
+  },
+  {
+   "id": "dax_rekord_2007",
+   "date": "2007-07-16",
+   "level": 1
+  },
+  {
+   "id": "ikb_2007",
+   "date": "2007-07-30",
+   "level": 3
+  },
+  {
+   "id": "dax_jan_2008",
+   "date": "2008-01-21",
+   "level": 3
+  },
+  {
+   "id": "hre_2008",
+   "date": "2008-09-29",
+   "level": 2
+  },
+  {
+   "id": "spareinlagen_2008",
+   "date": "2008-10-05",
+   "level": 3
+  },
+  {
+   "id": "dax_woche_2008",
+   "date": "2008-10-10",
+   "level": 2
+  },
+  {
+   "id": "vw_2008",
+   "date": "2008-10-28",
+   "level": 3
+  },
+  {
+   "id": "konjunkturpaket_2009",
+   "date": "2009-01-14",
+   "level": 3
+  },
+  {
+   "id": "dax_tief_2009",
+   "date": "2009-03-06",
+   "level": 1
+  },
+  {
+   "id": "atom_2011",
+   "date": "2011-03-14",
+   "level": 3
+  },
+  {
+   "id": "dax_2011",
+   "date": "2011-09-12",
+   "level": 2
+  },
+  {
+   "id": "dax_10000_2014",
+   "date": "2014-06-09",
+   "level": 2
+  },
+  {
+   "id": "dax_12000_2015",
+   "date": "2015-03-16",
+   "level": 3
+  },
+  {
+   "id": "vw_2015",
+   "date": "2015-09-18",
+   "level": 2
+  },
+  {
+   "id": "dax_brexit_2016",
+   "date": "2016-06-24",
+   "level": 3
+  },
+  {
+   "id": "dax_13000_2017",
+   "date": "2017-10-16",
+   "level": 3
+  },
+  {
+   "id": "dax_rekord_2018",
+   "date": "2018-01-23",
+   "level": 1
+  },
+  {
+   "id": "dax_corona_2020",
+   "date": "2020-03-12",
+   "level": 1
+  },
+  {
+   "id": "dax_tief_2020",
+   "date": "2020-03-18",
+   "level": 2
+  },
+  {
+   "id": "wirecard_2020",
+   "date": "2020-06-25",
+   "level": 2
+  },
+  {
+   "id": "dax_15000_2021",
+   "date": "2021-03-30",
+   "level": 3
+  },
+  {
+   "id": "dax40_2021",
+   "date": "2021-09-20",
+   "level": 2
+  },
+  {
+   "id": "ampel_2021",
+   "date": "2021-12-08",
+   "level": 3
+  },
+  {
+   "id": "dax_ukraine_2022",
+   "date": "2022-02-24",
+   "level": 3
+  },
+  {
+   "id": "nordstream_stop_2022",
+   "date": "2022-09-02",
+   "level": 3
+  },
+  {
+   "id": "dax_tief_2022",
+   "date": "2022-09-29",
+   "level": 2
+  },
+  {
+   "id": "ampel_aus_2024",
+   "date": "2024-11-06",
+   "level": 3
+  },
+  {
+   "id": "dax_20000_2024",
+   "date": "2024-12-03",
+   "level": 2
+  },
+  {
+   "id": "wahl_2025",
+   "date": "2025-02-23",
+   "level": 3
+  },
+  {
+   "id": "schuldenbremse_2025",
+   "date": "2025-03-05",
+   "level": 3
+  },
+  {
+   "id": "dax_25000_2026",
+   "date": "2026-01-07",
+   "level": 3
+  },
+  {
+   "id": "dax_iran_2026",
+   "date": "2026-03-27",
+   "level": 2
+  },
+  {
+   "id": "dax_26000_2026",
+   "date": "2026-08-03",
+   "level": 3
+  },
+  {
+   "id": "dax_rekord_2026",
+   "date": "2026-08-28",
+   "level": 1
+  }
+ ]
+}

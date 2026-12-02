@@ -1,363 +1,328 @@
 # -*- coding: utf-8 -*-
-"""Downloader for the FinancePoster market/indicator data.
+"""Downloader / loader for the FinancePoster market and indicator data.
 
-All sources are public and free of charge:
+Sources (public, free of charge):
 
-* FRED (St. Louis Fed) .. CC-BY-4.0 licensed CSV export, no API key needed
-* ECB ................... official 'Changes in ECB interest rates' web table
-* Frankfurter.app ....... daily ECB reference exchange rates (no key)
-* Yahoo Finance ......... free daily end-of-day quotes for indices, gold,
-                          commodities and crypto (no key)
+* FRED (St. Louis Fed) .. CSV export without API key (Fed funds, US yields, Brent spot)
+* ECB ................... 'Changes in ECB interest rates' table, yield-curve API (euro area 10y)
+* Frankfurter ........... daily ECB reference exchange rates
+* Yahoo Finance ......... daily end-of-day quotes and volumes (unofficial JSON chart API,
+                          see data/SOURCES.md for the licensing note)
 
-Each series is written to ``data/<key>.csv`` with columns ``date,value``.
+Every series is stored in ``data/<key>.csv`` (``date,value``); the national index is stored
+per index (``data/national_<id>.csv``). ``data/_meta.json`` records source and download time.
+A failing download never aborts the run: the cached file (if any) stays in use.
 """
 
 import datetime
 import io
+import json
 import re
+import shutil
+import subprocess
+import sys
+import time
 
 import pandas as pd
 import requests
 
-from settings import ROOT, CONFIG_DIR
+HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+    )
+}
 
-USER_AGENT = (
-    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-)
-
-HEADERS = {"User-Agent": USER_AGENT}
-
-# description of every panel: source-type, source-id,
-# optional second id (needed for the spread = DGS10 - DGS2)
+# series key -> (source kind, source id ...)
 SERIES_DEF = {
     "fed_rate": ("fred", "DFF"),
     "oil": ("fred", "DCOILBRENTEU"),
     "us_2y10y": ("fred_pair", "DGS10", "DGS2"),
-    "ezb_rate": ("ecb", None),
-    "eur_usd": ("frankfurter", None),
+    "us_10y": ("fred", "DGS10"),
+    "ezb_rate": ("ecb_rate",),
+    "bund_10y": ("ecb_yield_10y",),
+    "eur_usd": ("frankfurter",),
     "gold": ("yahoo", "GC=F"),
     "btc": ("yahoo", "BTC-USD"),
     "nasdaq": ("yahoo", "^IXIC"),
     "sp500": ("yahoo", "^GSPC"),
+    "sp500_volume": ("yahoo_volume", "^GSPC"),
     "eurostoxx600": ("yahoo", "^STOXX"),
-    "national": ("yahoo", "@SYMBOL@"),  # replaced from settings
+    "national": ("yahoo", "@SYMBOL@"),
 }
 
-_PANEL_KEYS = [
-    "ezb_rate",
-    "fed_rate",
-    "us_2y10y",
-    "eur_usd",
-    "oil",
-    "gold",
-    "btc",
-    "nasdaq",
-    "sp500",
-    "eurostoxx600",
-    "national",
-]
+
+def log(msg):
+    print(msg, file=sys.stderr)
 
 
-def _ts_to_date(s):
-    return datetime.datetime.strptime(s, "%Y-%m-%d").date()
-
-
+# ----------------------------------------------------------------------------
+# helpers
+# ----------------------------------------------------------------------------
 def _as_float(value):
-    """Return float or None; tolerates '-', NaN, 'n/a' tokens."""
-    if value is None:
-        return None
     try:
-        f = float(value)
-        return f
+        return float(value)
     except (TypeError, ValueError):
         return None
 
 
-def _download_bytes(url):
-    """Download bytes; prefers requests, falls back to curl.exe (Windows).
+def normalize_series(series):
+    """Float series with a timezone-free, day-normalised, sorted, unique index."""
+    s = pd.Series(series, dtype=float)
+    idx = pd.DatetimeIndex(s.index)
+    if idx.tz is not None:
+        idx = idx.tz_localize(None)
+    s.index = idx.normalize()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    return s.dropna()
 
-    The bundled urllib3/pyopenssl in some Python installs cannot complete TLS
-    handshakes with a few hosts (e.g. fred.stlouisfed.org). curl.exe is used
-    as a drop-in replacement then. stdout piping via subprocess can corrupt
-    the transfer on this machine, so curl writes to a temp file instead.
-    """
-    try:
-        resp = requests.get(url, headers=HEADERS, timeout=60)
-        resp.raise_for_status()
-        return resp.content
-    except Exception:
-        import os
-        import subprocess
-        import tempfile
 
-        fd, tmp = tempfile.mkstemp(suffix=".dat", prefix="fposter_")
-        os.close(fd)
+def _download_bytes(url, retries=3):
+    """Download with ``requests`` (retries); falls back to the ``curl`` binary if present."""
+    last = None
+    for attempt in range(retries):
         try:
-            cmd = ["curl.exe", "-sS", "-m", "120", "-o", tmp, url]
-            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if proc.returncode != 0:
-                raise RuntimeError(
-                    "curl fallback failed ({}) for {}".format(
-                        proc.stderr.decode("utf-8", "replace")[:300], url
-                    )
-                )
-            with open(tmp, "rb") as fh:
-                return fh.read()
-        finally:
-            try:
-                os.remove(tmp)
-            except OSError:
-                pass
+            resp = requests.get(url, headers=HEADERS, timeout=90)
+            resp.raise_for_status()
+            return resp.content
+        except Exception as exc:  # noqa: BLE001
+            last = exc
+            time.sleep(1.5 * (attempt + 1))
+    curl = shutil.which("curl")
+    if curl:
+        proc = subprocess.run([curl, "-sSL", "-m", "120", url],
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if proc.returncode == 0 and proc.stdout:
+            return proc.stdout
+    raise RuntimeError("download failed for {}: {!r}".format(url, last))
 
 
-def _read_csv_url(url):
-    """Download CSV text and parse it. Works even if plain urllib gets blocked."""
-    content = _download_bytes(url)
-    text = content.decode("utf-8", errors="replace")
-    return pd.read_csv(io.StringIO(text))
+def _read_csv_url(url, **kwargs):
+    text = _download_bytes(url).decode("utf-8", errors="replace")
+    return pd.read_csv(io.StringIO(text), **kwargs)
 
 
 # ----------------------------------------------------------------------------
 # FRED
 # ----------------------------------------------------------------------------
 def _fetch_fred(series_id):
-    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series_id
-    df = _read_csv_url(url)
-    date_col = [c for c in df.columns if c.lower() == "observation_date"][0]
+    df = _read_csv_url("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series_id)
+    date_col = [c for c in df.columns if c.lower() in ("observation_date", "date")][0]
     val_col = [c for c in df.columns if c != date_col][0]
-    out = df[[date_col, val_col]].copy()
-    out.columns = ["date", "value"]
-    out["date"] = pd.to_datetime(out["date"])
-    out["value"] = pd.to_numeric(out["value"], errors="coerce")
-    return out.set_index("date")["value"].astype(float)
+    s = pd.Series(pd.to_numeric(df[val_col], errors="coerce").values,
+                  index=pd.to_datetime(df[date_col]))
+    return normalize_series(s)
 
 
 def _fetch_fred_pair(id_long, id_short):
-    long_s = _fetch_fred(id_long).rename(id_long)
-    short_s = _fetch_fred(id_short).rename(id_short)
-    merged = pd.concat([long_s, short_s], axis=1)
+    merged = pd.concat([_fetch_fred(id_long).rename("l"), _fetch_fred(id_short).rename("s")], axis=1)
     merged = merged.ffill().dropna()
-    return (merged[id_long] - merged[id_short]).astype(float)
+    return normalize_series(merged["l"] - merged["s"])
 
 
 # ----------------------------------------------------------------------------
-# ECB - key policy interest rate (main refinancing operations)
-# Official ECB web table 'Changes in ECB interest rates'. The local Python
-# environment cannot validate the ECB certificate chain (old CA bundle), so
-# certificate verification is disabled for this single host on purpose.
+# ECB
 # ----------------------------------------------------------------------------
-_ECB_PAGE = (
-    "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/"
-    "key_ecb_interest_rates/html/index.en.html"
-)
-
-_ECB_MONTHS = {
-    "jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
-    "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12,
-}
+_ECB_PAGE = ("https://www.ecb.europa.eu/stats/policy_and_exchange_rates/"
+             "key_ecb_interest_rates/html/index.en.html")
+_ECB_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
 
 
-def _fetch_ecb():
-    content = _download_bytes(_ECB_PAGE)
-    tables = pd.read_html(
-        io.StringIO(content.decode("utf-8", errors="replace")),
-        flavor="html5lib",
-    )
+def _fetch_ecb_rate():
+    """Main refinancing rate (fixed rate, before 2008-10 the minimum bid rate) as daily step series.
+
+    Rows without a main refinancing rate (deposit-facility-only rows) are skipped on purpose;
+    an earlier version approximated them as deposit rate + 0.15, which produced spikes in Oct. 2008.
+    """
+    html = _download_bytes(_ECB_PAGE).decode("utf-8", errors="replace")
+    tables = pd.read_html(io.StringIO(html))
     if not tables:
         raise RuntimeError("ECB page: no interest-rate table found")
     t = tables[0]
     t.columns = ["year", "daymonth", "depo", "mro_fixed", "mro_var", "mrf"]
-    # the year column is only printed for the first row of each group
     t["year"] = pd.to_numeric(t["year"], errors="coerce").ffill()
 
-    dates = []
-    rates = []
+    dates, rates = [], []
     date_re = re.compile(r"(\d{1,2})\s+([A-Za-z]{3,4})")
     for _idx, row in t.iterrows():
-        dm = str(row["daymonth"])
-        m = date_re.match(dm.strip())
-        if m is None:
-            continue  # footnote / footer rows
+        m = date_re.match(str(row["daymonth"]).strip())
         year = row["year"]
-        if year is None or (isinstance(year, float) and (year != year or not bool(year))):
+        if m is None or year != year:
             continue
         month = _ECB_MONTHS.get(m.group(2).lower()[:3])
         if month is None:
             continue
-        dates.append(datetime.date(int(year), month, int(m.group(1))))
         mro = _as_float(row["mro_fixed"])
-        mro_v = _as_float(row["mro_var"])
-        depo = _as_float(row["depo"])
-        if mro is not None:
-            rates.append(mro)
-        elif mro_v is not None:
-            rates.append(mro_v)
-        elif depo is not None:
-            rates.append(depo + 0.15)
-        else:
-            rates.append(depo)
+        if mro is None:
+            mro = _as_float(row["mro_var"])
+        if mro is None:
+            continue
+        dates.append(datetime.date(int(year), month, int(m.group(1))))
+        rates.append(mro)
+    series = normalize_series(pd.Series(rates, index=pd.DatetimeIndex(dates)))
+    today = pd.Timestamp(datetime.date.today())
+    return normalize_series(series.reindex(pd.date_range(series.index.min(), today, freq="D")).ffill())
 
-    series = pd.Series(rates, index=pd.DatetimeIndex(dates), dtype=float)
-    series = series[~series.index.duplicated(keep="last")].sort_index()
 
-    # daily step function
-    full = pd.Series(
-        series.reindex(
-            pd.date_range(series.index.min(), datetime.date(2026, 12, 31), freq="D")
-        ).ffill(),
-        dtype=float,
-    )
-    return full
+def _fetch_ecb_yield_10y():
+    """Euro-area 10y spot yield (AAA-rated government bonds), daily - ECB data portal."""
+    url = ("https://data-api.ecb.europa.eu/service/data/YC/"
+           "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=2006-01-01")
+    try:
+        df = _read_csv_url(url)
+        s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
+                      index=pd.to_datetime(df["TIME_PERIOD"]))
+        return normalize_series(s)
+    except Exception as exc:  # noqa: BLE001
+        log("   ECB yield API failed ({!r}); trying FRED monthly German 10y".format(exc))
+        return _fetch_fred("IRLTLT01DEM156N")
 
 
 # ----------------------------------------------------------------------------
-# Frankfurter.app - ECB reference rates, daily
+# Frankfurter (ECB reference rates)
 # ----------------------------------------------------------------------------
 def _fetch_frankfurter(start, end):
-    url = "https://api.frankfurter.app/{start}..{end}?from=EUR&to=USD".format(
-        start=start, end=end
-    )
+    url = "https://api.frankfurter.app/{}..{}?from=EUR&to=USD".format(start, end)
     resp = requests.get(url, headers=HEADERS, timeout=90)
     resp.raise_for_status()
-    payload = resp.json()
-    dates = []
-    values = []
-    for day, rates in payload.get("rates", {}).items():
-        if "USD" in rates:
-            dates.append(pd.to_datetime(day))
-            values.append(float(rates["USD"]))
-    out = pd.Series(values, index=dates, dtype=float)
-    out = out[~out.index.duplicated()]
-    return out.sort_index()
+    rates = resp.json().get("rates", {})
+    s = pd.Series({pd.to_datetime(d): float(v["USD"]) for d, v in rates.items() if "USD" in v})
+    return normalize_series(s)
 
 
 # ----------------------------------------------------------------------------
-# Yahoo Finance - daily end-of-day quotes for indices, gold futures, crypto
-# Free JSON chart API; no API key required. Symbols: ^GSPC, ^IXIC, ^STOXX,
-# ^GDAXI, GC=F, BTC-USD, ...
+# Yahoo Finance
 # ----------------------------------------------------------------------------
-def _fetch_yahoo(symbol, start, end):
-    import time as _time
+def _fetch_yahoo(symbol, start, end, field="close"):
     import urllib.parse
 
     p1 = int(pd.Timestamp(start).timestamp())
-    p2 = int(pd.Timestamp(end).timestamp())
+    p2 = int((pd.Timestamp(end) + pd.Timedelta(days=2)).timestamp())
     quoted = urllib.parse.quote(symbol, safe="")
-    url = (
-        "https://query1.finance.yahoo.com/v8/finance/chart/{sym}"
-        "?period1={p1}&period2={p2}&interval=1d".format(
-            sym=quoted, p1=p1, p2=p2
-        )
-    )
     last_exc = None
     for host in ("query1", "query2"):
+        url = ("https://{h}.finance.yahoo.com/v8/finance/chart/{s}"
+               "?period1={a}&period2={b}&interval=1d").format(h=host, s=quoted, a=p1, b=p2)
         try:
-            resp = requests.get(
-                url.replace("query1", host), headers=HEADERS, timeout=120
-            )
+            resp = requests.get(url, headers=HEADERS, timeout=120)
             resp.raise_for_status()
             payload = resp.json()
             result = payload.get("chart", {}).get("result")
             if not result:
-                raise RuntimeError(
-                    "Yahoo error for {}: {}".format(
-                        symbol, payload.get("chart", {}).get("error")
-                    )
-                )
+                raise RuntimeError("Yahoo error for {}: {}".format(symbol, payload.get("chart", {}).get("error")))
             entry = result[0]
-            ts = entry.get("timestamp", [])
-            closes = entry["indicators"]["quote"][0].get("close", [])
-            rows = [
-                (pd.to_datetime(t, unit="s"), float(c))
-                for t, c in zip(ts, closes)
-                if c is not None
-            ]
-            out = pd.Series(
-                [v for _, v in rows], index=[d for d, _ in rows], dtype=float
-            )
-            out = out[~out.index.duplicated()].sort_index()
-            return out
+            offset = int(entry.get("meta", {}).get("gmtoffset", 0))
+            stamps = entry.get("timestamp", [])
+            values = entry["indicators"]["quote"][0].get(field, [])
+            rows = {pd.to_datetime(t + offset, unit="s"): float(v)
+                    for t, v in zip(stamps, values) if v is not None}
+            return normalize_series(pd.Series(rows))
         except Exception as exc:  # noqa: BLE001
             last_exc = exc
-            _time.sleep(2)
+            time.sleep(2)
     raise RuntimeError("Yahoo fetch failed for {}: {!r}".format(symbol, last_exc))
 
 
 # ----------------------------------------------------------------------------
-# orchestrator
+# orchestration
 # ----------------------------------------------------------------------------
-def resolve_series_definitions(settings):
-    defs = {}
-    for key in _PANEL_KEYS:
-        defs[key] = list(SERIES_DEF[key])
-        if defs[key][1] == "@SYMBOL@":
-            defs[key][1] = settings.national_symbol
-    return defs
+def source_of(key, settings):
+    kind = list(SERIES_DEF[key])
+    if len(kind) > 1 and kind[1] == "@SYMBOL@":
+        kind[1] = settings.national_symbol
+    return kind
 
 
-def fetch_all(settings, force=False, on_each=None):
-    """Download all series into data/<key>.csv. Returns dict key -> DataFrame.
-
-    ``force`` re-downloads even if the CSV already exists.
-    ``on_each`` is an optional callback (key) for progress reporting.
-    """
-    data_dir = settings.data_dir
-    data_dir.mkdir(parents=True, exist_ok=True)
-
+def _download(key, settings):
+    kind = source_of(key, settings)
     start = settings.date_start
-    end = settings.date_end
-    defs = resolve_series_definitions(settings)
+    end = settings.date_end or datetime.date.today().isoformat()
+    name = kind[0]
+    if name == "fred":
+        s = _fetch_fred(kind[1])
+    elif name == "fred_pair":
+        s = _fetch_fred_pair(kind[1], kind[2])
+    elif name == "ecb_rate":
+        s = _fetch_ecb_rate()
+    elif name == "ecb_yield_10y":
+        s = _fetch_ecb_yield_10y()
+    elif name == "frankfurter":
+        s = _fetch_frankfurter(start, end)
+    elif name == "yahoo":
+        s = _fetch_yahoo(kind[1], start, end, "close")
+    elif name == "yahoo_volume":
+        s = _fetch_yahoo(kind[1], start, end, "volume")
+        s = s[s > 0]
+    else:
+        raise ValueError("unknown source kind: " + name)
+    return s.loc[pd.Timestamp(start):]
 
+
+def _meta_path(settings):
+    return settings.data_dir / "_meta.json"
+
+
+def _read_meta(settings):
+    try:
+        return json.loads(_meta_path(settings).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_series(path, series):
+    out = pd.DataFrame({"value": series})
+    out.index.name = "date"
+    out.to_csv(path, date_format="%Y-%m-%d")
+
+
+def read_series(path):
+    df = pd.read_csv(path, parse_dates=["date"])
+    return normalize_series(pd.Series(df["value"].values, index=df["date"]))
+
+
+def fetch_all(settings, keys, force=False, on_each=None):
+    """Download the given series keys; cached files stay if a download fails or ``force`` is off."""
+    settings.data_dir.mkdir(parents=True, exist_ok=True)
+    meta = _read_meta(settings)
     result = {}
-    for key in _PANEL_KEYS:
-        target = data_dir / (key + ".csv")
-        if not force and target.exists():
-            result[key] = _read_local(target)
+    for key in keys:
+        path = settings.series_file(key)
+        if path.exists() and not force:
+            result[key] = read_series(path)
             if on_each:
                 on_each(key, "cached")
             continue
-
-        kind = defs[key][0]
-        if kind == "fred":
-            series = _fetch_fred(defs[key][1])
-        elif kind == "fred_pair":
-            series = _fetch_fred_pair(defs[key][1], defs[key][2])
-        elif kind == "ecb":
-            series = _fetch_ecb()
-        elif kind == "frankfurter":
-            series = _fetch_frankfurter(start, end)
-        elif kind == "yahoo":
-            series = _fetch_yahoo(defs[key][1], start, end)
-        else:
-            raise ValueError("unknown source kind: " + kind)
-
-        series = series.loc[pd.Timestamp(start): pd.Timestamp(end)]
-        _save_local(target, series)
-        result[key] = pd.DataFrame({"value": series})
+        try:
+            s = _download(key, settings)
+            if s.empty:
+                raise RuntimeError("no data returned")
+            save_series(path, s)
+            meta[path.stem] = {
+                "source": source_of(key, settings),
+                "fetched_at": datetime.datetime.now().isoformat(timespec="seconds"),
+                "first": str(s.index[0].date()), "last": str(s.index[-1].date()), "rows": int(len(s)),
+            }
+            result[key] = s
+            status = "downloaded"
+        except Exception as exc:  # noqa: BLE001
+            status = "FAILED ({})".format(str(exc)[:120])
+            if path.exists():
+                result[key] = read_series(path)
+                status += ", using cached file"
         if on_each:
-            on_each(key, "downloaded")
+            on_each(key, status)
+    _meta_path(settings).write_text(json.dumps(meta, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return result
 
 
-def _read_local(path):
-    df = pd.read_csv(path, parse_dates=["date"])
-    df = df.dropna(subset=["value"])
-    df = df.set_index("date")["value"]
-    return pd.DataFrame({"value": df})
-
-
-def _save_local(path, series):
-    out = pd.DataFrame({"value": series})
-    out.index.name = "date"
-    out.to_csv(path)
-
-
-def load_all(settings):
-    """Load previously downloaded data from disk without network access."""
-    data_dir = settings.data_dir
+def load_all(settings, keys):
+    """Read cached series. Missing files are reported and skipped (the poster omits them)."""
     result = {}
-    for key in _PANEL_KEYS:
-        path = data_dir / (key + ".csv")
-        result[key] = _read_local(path)
+    for key in keys:
+        path = settings.series_file(key)
+        if path.exists():
+            result[key] = read_series(path)
+        else:
+            log("[data] no file for '{}' ({}) - series omitted; run with --fetch".format(key, path.name))
     return result

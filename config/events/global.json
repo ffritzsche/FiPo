@@ -1,0 +1,1076 @@
+{
+ "_doc": "Globale Ereignisse. level: 1 = unverzichtbar, 2 = wichtig, 3 = Detail (kleine Formate blenden hohe Level aus). anchor: Reihe, an deren Kurve der Text steht; anchor_alt: Ersatz, falls die Reihe fehlt; precision: day|month. Texte stehen in i18n/<sprache>/events.json.",
+ "events": [
+  {
+   "id": "fed_ende_2006",
+   "date": "2006-06-29",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "shanghai_2007",
+   "date": "2007-02-27",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "new_century_2007",
+   "date": "2007-04-02",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "ezb_hoch_2007",
+   "date": "2007-06-06",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "bnp_2007",
+   "date": "2007-08-09",
+   "level": 1,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "northern_rock_2007",
+   "date": "2007-09-14",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "fed_senkt_2007",
+   "date": "2007-09-18",
+   "level": 2,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "sp_hoch_2007",
+   "date": "2007-10-09",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "fed_notsenkung_2008",
+   "date": "2008-01-22",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "bear_2008",
+   "date": "2008-03-16",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "gold_1000_2008",
+   "date": "2008-03-17",
+   "level": 3,
+   "anchor": "gold"
+  },
+  {
+   "id": "oel_rekord_2008",
+   "date": "2008-07-03",
+   "level": 1,
+   "anchor": "oil"
+  },
+  {
+   "id": "ezb_2008_jul",
+   "date": "2008-07-03",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "eurusd_rekord_2008",
+   "date": "2008-07-15",
+   "level": 2,
+   "anchor": "eur_usd"
+  },
+  {
+   "id": "fannie_freddie_2008",
+   "date": "2008-09-07",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "lehman_2008",
+   "date": "2008-09-15",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "aig_2008",
+   "date": "2008-09-16",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "tarp_nein_2008",
+   "date": "2008-09-29",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "tarp_ja_2008",
+   "date": "2008-10-03",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "notenbanken_2008",
+   "date": "2008-10-08",
+   "level": 2,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "obama_2008",
+   "date": "2008-11-04",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "qe1_2008",
+   "date": "2008-11-25",
+   "level": 1,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "fed_null_2008",
+   "date": "2008-12-16",
+   "level": 1,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "recovery_act_2009",
+   "date": "2009-02-17",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "sp_tief_2009",
+   "date": "2009-03-09",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "qe1_ausweitung_2009",
+   "date": "2009-03-18",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "g20_2009",
+   "date": "2009-04-02",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "ezb_1pct_2009",
+   "date": "2009-05-07",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "griechenland_defizit_2009",
+   "date": "2009-10-20",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "griechenland_hilfe_2010",
+   "date": "2010-04-23",
+   "level": 1,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "flash_crash_2010",
+   "date": "2010-05-06",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "rettungsschirm_2010",
+   "date": "2010-05-10",
+   "level": 2,
+   "anchor": "eur_usd"
+  },
+  {
+   "id": "bernanke_2010",
+   "date": "2010-08-27",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "qe2_2010",
+   "date": "2010-11-03",
+   "level": 2,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "irland_2010",
+   "date": "2010-11-21",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "libyen_2011",
+   "date": "2011-02-22",
+   "level": 3,
+   "anchor": "oil",
+   "precision": "month"
+  },
+  {
+   "id": "fukushima_2011",
+   "date": "2011-03-11",
+   "level": 2,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "ezb_2011_apr",
+   "date": "2011-04-07",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "us_rating_2011",
+   "date": "2011-08-05",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "gold_2011",
+   "date": "2011-08-22",
+   "level": 3,
+   "anchor": "gold",
+   "precision": "month"
+  },
+  {
+   "id": "twist_2011",
+   "date": "2011-09-21",
+   "level": 3,
+   "anchor": "us_2y10y",
+   "anchor_alt": [
+    "fed_rate"
+   ]
+  },
+  {
+   "id": "euro_gipfel_2011",
+   "date": "2011-10-27",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "draghi_2011",
+   "date": "2011-11-03",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "ltro_2011",
+   "date": "2011-12-21",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "psi_2012",
+   "date": "2012-03-09",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "spanien_2012",
+   "date": "2012-06-09",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "ezb_075_2012",
+   "date": "2012-07-05",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "whatever_2012",
+   "date": "2012-07-26",
+   "level": 1,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "omt_2012",
+   "date": "2012-09-06",
+   "level": 2,
+   "anchor": "eur_usd"
+  },
+  {
+   "id": "qe3_2012",
+   "date": "2012-09-13",
+   "level": 2,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "zypern_2013",
+   "date": "2013-03-25",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "gold_crash_2013",
+   "date": "2013-04-15",
+   "level": 2,
+   "anchor": "gold"
+  },
+  {
+   "id": "taper_2013",
+   "date": "2013-05-22",
+   "level": 2,
+   "anchor": "us_2y10y",
+   "anchor_alt": [
+    "fed_rate"
+   ]
+  },
+  {
+   "id": "ezb_025_2013",
+   "date": "2013-11-07",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "taper_2013_dez",
+   "date": "2013-12-18",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "krim_2014",
+   "date": "2014-03-18",
+   "level": 2,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "negativzins_2014",
+   "date": "2014-06-05",
+   "level": 1,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "ezb_005_2014",
+   "date": "2014-09-04",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "qe3_ende_2014",
+   "date": "2014-10-29",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "opec_2014",
+   "date": "2014-11-27",
+   "level": 1,
+   "anchor": "oil"
+  },
+  {
+   "id": "snb_2015",
+   "date": "2015-01-15",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "ezb_qe_2015",
+   "date": "2015-01-22",
+   "level": 1,
+   "anchor": "eur_usd"
+  },
+  {
+   "id": "griechenland_2015",
+   "date": "2015-07-05",
+   "level": 2,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "china_2015",
+   "date": "2015-08-11",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "black_monday_2015",
+   "date": "2015-08-24",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "fed_hike_2015",
+   "date": "2015-12-16",
+   "level": 1,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "china_2016",
+   "date": "2016-01-07",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "oel_tief_2016",
+   "date": "2016-01-20",
+   "level": 2,
+   "anchor": "oil"
+  },
+  {
+   "id": "ezb_null_2016",
+   "date": "2016-03-10",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "brexit_2016",
+   "date": "2016-06-24",
+   "level": 1,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "trump_2016",
+   "date": "2016-11-08",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "opec_2016",
+   "date": "2016-11-30",
+   "level": 3,
+   "anchor": "oil"
+  },
+  {
+   "id": "fed_2016_dez",
+   "date": "2016-12-14",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "macron_2017",
+   "date": "2017-05-07",
+   "level": 3,
+   "anchor": "eur_usd"
+  },
+  {
+   "id": "ezb_taper_2017",
+   "date": "2017-10-26",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "btc_10k_2017",
+   "date": "2017-11-28",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "btc_hype_2017",
+   "date": "2017-12-16",
+   "level": 1,
+   "anchor": "btc"
+  },
+  {
+   "id": "steuerreform_2017",
+   "date": "2017-12-22",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "volmageddon_2018",
+   "date": "2018-02-05",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "handelskrieg_2018",
+   "date": "2018-03-22",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "italien_2018",
+   "date": "2018-05-29",
+   "level": 3,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "btc_tief_2018",
+   "date": "2018-12-15",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "fed_2018_dez",
+   "date": "2018-12-19",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "tief_2018",
+   "date": "2018-12-24",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "powell_2019",
+   "date": "2019-01-04",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "fed_2019_jul",
+   "date": "2019-07-31",
+   "level": 2,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "yuan_2019",
+   "date": "2019-08-05",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "inversion_2019",
+   "date": "2019-08-14",
+   "level": 2,
+   "anchor": "us_2y10y",
+   "precision": "month"
+  },
+  {
+   "id": "ezb_2019",
+   "date": "2019-09-12",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "aramco_2019",
+   "date": "2019-09-16",
+   "level": 3,
+   "anchor": "oil"
+  },
+  {
+   "id": "repo_2019",
+   "date": "2019-09-17",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "phase1_2019",
+   "date": "2019-12-13",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "soleimani_2020",
+   "date": "2020-01-03",
+   "level": 3,
+   "anchor": "oil"
+  },
+  {
+   "id": "corona_2020",
+   "date": "2020-02-24",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "oelkrieg_2020",
+   "date": "2020-03-09",
+   "level": 2,
+   "anchor": "oil"
+  },
+  {
+   "id": "reiseverbot_2020",
+   "date": "2020-03-12",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "fed_notfall_2020",
+   "date": "2020-03-15",
+   "level": 1,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "pepp_2020",
+   "date": "2020-03-18",
+   "level": 2,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "tief_2020",
+   "date": "2020-03-23",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "cares_2020",
+   "date": "2020-03-27",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "wti_negativ_2020",
+   "date": "2020-04-20",
+   "level": 1,
+   "anchor": "oil"
+  },
+  {
+   "id": "wiederaufbau_2020",
+   "date": "2020-07-21",
+   "level": 2,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "gold_2000_2020",
+   "date": "2020-08-04",
+   "level": 1,
+   "anchor": "gold"
+  },
+  {
+   "id": "biden_2020",
+   "date": "2020-11-07",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "biontech_2020",
+   "date": "2020-11-09",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "btc_20k_2020",
+   "date": "2020-12-16",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "gamestop_2021",
+   "date": "2021-01-27",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "coinbase_2021",
+   "date": "2021-04-14",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "btc_china_2021",
+   "date": "2021-05-19",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "evergrande_2021",
+   "date": "2021-09-20",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "btc_ath_2021",
+   "date": "2021-11-10",
+   "level": 1,
+   "anchor": "btc"
+  },
+  {
+   "id": "omikron_2021",
+   "date": "2021-11-26",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "powell_2021",
+   "date": "2021-11-30",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "pepp_ende_2021",
+   "date": "2021-12-16",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "fed_protokoll_2022",
+   "date": "2022-01-05",
+   "level": 3,
+   "anchor": "nasdaq"
+  },
+  {
+   "id": "ukraine_2022",
+   "date": "2022-02-24",
+   "level": 1,
+   "anchor": "oil"
+  },
+  {
+   "id": "oel_2022",
+   "date": "2022-03-08",
+   "level": 3,
+   "anchor": "oil"
+  },
+  {
+   "id": "fed_start_2022",
+   "date": "2022-03-16",
+   "level": 1,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "terra_2022",
+   "date": "2022-05-12",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "fed_75_2022",
+   "date": "2022-06-15",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "inflation_2022",
+   "date": "2022-07-13",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "ezb_2022_jul",
+   "date": "2022-07-21",
+   "level": 1,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "jackson_2022",
+   "date": "2022-08-26",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "ezb_75_2022",
+   "date": "2022-09-08",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "nordstream_2022",
+   "date": "2022-09-26",
+   "level": 2,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "eur_tief_2022",
+   "date": "2022-09-28",
+   "level": 2,
+   "anchor": "eur_usd"
+  },
+  {
+   "id": "sp_tief_2022",
+   "date": "2022-10-12",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "ftx_2022",
+   "date": "2022-11-11",
+   "level": 2,
+   "anchor": "btc"
+  },
+  {
+   "id": "chatgpt_2022",
+   "date": "2022-11-30",
+   "level": 2,
+   "anchor": "nasdaq"
+  },
+  {
+   "id": "svb_2023",
+   "date": "2023-03-10",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "cs_2023",
+   "date": "2023-03-19",
+   "level": 2,
+   "anchor": "eurostoxx600"
+  },
+  {
+   "id": "nvidia_2023",
+   "date": "2023-05-30",
+   "level": 3,
+   "anchor": "nasdaq"
+  },
+  {
+   "id": "spread_2023",
+   "date": "2023-07-03",
+   "level": 3,
+   "anchor": "us_2y10y"
+  },
+  {
+   "id": "fed_2023_jul",
+   "date": "2023-07-26",
+   "level": 1,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "fitch_2023",
+   "date": "2023-08-01",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "ezb_hoch_2023",
+   "date": "2023-09-14",
+   "level": 1,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "hamas_2023",
+   "date": "2023-10-07",
+   "level": 3,
+   "anchor": "gold"
+  },
+  {
+   "id": "rendite5_2023",
+   "date": "2023-10-19",
+   "level": 3,
+   "anchor": "us_10y",
+   "anchor_alt": [
+    "us_2y10y",
+    "fed_rate"
+   ]
+  },
+  {
+   "id": "fed_pivot_2023",
+   "date": "2023-12-13",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "etf_2024",
+   "date": "2024-01-10",
+   "level": 2,
+   "anchor": "btc"
+  },
+  {
+   "id": "halving_2024",
+   "date": "2024-04-20",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "ezb_2024_jun",
+   "date": "2024-06-06",
+   "level": 1,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "carry_2024",
+   "date": "2024-08-05",
+   "level": 2,
+   "anchor": "nasdaq"
+  },
+  {
+   "id": "fed_2024_sep",
+   "date": "2024-09-18",
+   "level": 2,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "trump_2024",
+   "date": "2024-11-05",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "btc_100k_2024",
+   "date": "2024-12-05",
+   "level": 2,
+   "anchor": "btc"
+  },
+  {
+   "id": "hawkish_2024",
+   "date": "2024-12-18",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "deepseek_2025",
+   "date": "2025-01-27",
+   "level": 2,
+   "anchor": "nasdaq"
+  },
+  {
+   "id": "gold_3000_2025",
+   "date": "2025-03-14",
+   "level": 2,
+   "anchor": "gold"
+  },
+  {
+   "id": "liberation_2025",
+   "date": "2025-04-02",
+   "level": 1,
+   "anchor": "sp500"
+  },
+  {
+   "id": "zollpause_2025",
+   "date": "2025-04-09",
+   "level": 2,
+   "anchor": "sp500"
+  },
+  {
+   "id": "china_deal_2025",
+   "date": "2025-05-12",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "ezb_2025_jun",
+   "date": "2025-06-05",
+   "level": 3,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "iran_2025",
+   "date": "2025-06-13",
+   "level": 3,
+   "anchor": "oil"
+  },
+  {
+   "id": "fed_2025_sep",
+   "date": "2025-09-17",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "shutdown_2025",
+   "date": "2025-10-01",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "btc_ath_2025",
+   "date": "2025-10-06",
+   "level": 1,
+   "anchor": "btc"
+  },
+  {
+   "id": "gold_4000_2025",
+   "date": "2025-10-07",
+   "level": 2,
+   "anchor": "gold"
+  },
+  {
+   "id": "krypto_crash_2025",
+   "date": "2025-10-10",
+   "level": 3,
+   "anchor": "btc"
+  },
+  {
+   "id": "gold_korrektur_2025",
+   "date": "2025-10-21",
+   "level": 3,
+   "anchor": "gold"
+  },
+  {
+   "id": "nvidia_2025",
+   "date": "2025-10-29",
+   "level": 3,
+   "anchor": "nasdaq"
+  },
+  {
+   "id": "fed_2025_dez",
+   "date": "2025-12-10",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "gruenland_2026",
+   "date": "2026-01-20",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "gold_5000_2026",
+   "date": "2026-01-26",
+   "level": 3,
+   "anchor": "gold"
+  },
+  {
+   "id": "gold_rekord_2026",
+   "date": "2026-01-29",
+   "level": 1,
+   "anchor": "gold"
+  },
+  {
+   "id": "warsh_2026",
+   "date": "2026-01-30",
+   "level": 3,
+   "anchor": "fed_rate"
+  },
+  {
+   "id": "btc_70k_2026",
+   "date": "2026-02-05",
+   "level": 2,
+   "anchor": "btc"
+  },
+  {
+   "id": "iran_krieg_2026",
+   "date": "2026-02-28",
+   "level": 1,
+   "anchor": "oil"
+  },
+  {
+   "id": "oel_100_2026",
+   "date": "2026-03-12",
+   "level": 3,
+   "anchor": "oil"
+  },
+  {
+   "id": "sp_tief_2026",
+   "date": "2026-03-30",
+   "level": 3,
+   "anchor": "sp500"
+  },
+  {
+   "id": "oel_peak_2026",
+   "date": "2026-04-07",
+   "level": 2,
+   "anchor": "oil"
+  },
+  {
+   "id": "ezb_2026_jun",
+   "date": "2026-06-11",
+   "level": 1,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "iran_abkommen_2026",
+   "date": "2026-06-16",
+   "level": 2,
+   "anchor": "oil",
+   "precision": "month"
+  },
+  {
+   "id": "oel_sep_2026",
+   "date": "2026-09-09",
+   "level": 3,
+   "anchor": "oil",
+   "precision": "month"
+  },
+  {
+   "id": "ezb_2026_sep",
+   "date": "2026-09-10",
+   "level": 1,
+   "anchor": "ezb_rate"
+  },
+  {
+   "id": "fed_2026_sep",
+   "date": "2026-09-16",
+   "level": 1,
+   "anchor": "fed_rate"
+  }
+ ]
+}

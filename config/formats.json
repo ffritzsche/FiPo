@@ -1,0 +1,6 @@
+{
+  "_doc": "Posterformate (Querformat). 'scale' skaliert Schriften, Linien und Abstände relativ zu A1. 'events_max_level' / 'series_max_level': nur Ereignisse bzw. Reihen mit relevance <= Wert werden gezeigt (1 = unverzichtbar, 2 = wichtig, 3 = Detail).",
+  "A0": { "width_mm": 1189, "height_mm": 841, "scale": 1.4142, "events_max_level": 3, "series_max_level": 3, "png_dpi": 100, "month_letters": true },
+  "A1": { "width_mm": 841,  "height_mm": 594, "scale": 1.0,    "events_max_level": 3, "series_max_level": 3, "png_dpi": 150, "month_letters": true },
+  "A2": { "width_mm": 594,  "height_mm": 420, "scale": 0.84,   "events_max_level": 2, "series_max_level": 2, "png_dpi": 200, "month_letters": true }
+}

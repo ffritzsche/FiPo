@@ -1,0 +1,71 @@
+{
+ "title": "Börse und Wirtschaft",
+ "title_span": "2006 – 2026",
+ "subtitle": "Aktienindizes, Zinsen, Währungen und Rohstoffe – und die Ereignisse, die sie bewegten",
+ "notes_title": "Anmerkungen",
+ "notes": [
+  "Alle Reihen sind Tagesschlusskurse bzw. Tageswerte. Aktienindizes, Gold und Bitcoin sind logarithmisch skaliert; jede Reihe besitzt ihre eigene Skala am Rand.",
+  "Die dünne graue Linie zeigt den gleitenden 200-Tage-Durchschnitt. Die Zinsen im unteren Block teilen sich eine gemeinsame Prozent-Skala.",
+  "Jeder Ereignistext steht in der Nähe der Kursbewegung, auf die er sich bezieht; ein feiner Strich verbindet Text und Kurve. Fette Texte markieren besonders einschneidende Ereignisse."
+ ],
+ "series": {
+  "national": "@NATIONAL@",
+  "sp500": "S&P 500",
+  "nasdaq": "NASDAQ COMPOSITE",
+  "eurostoxx600": "STOXX EUROPE 600",
+  "sp500_volume": "UMSATZ S&P 500 (Mrd. Stück)",
+  "gold": "GOLD (USD je Unze)",
+  "oil": "ÖLPREIS BRENT (USD je Barrel)",
+  "btc": "BITCOIN (USD)",
+  "eur_usd": "EURO IN US-DOLLAR",
+  "ezb_rate": "EZB-LEITZINS (HAUPTREFINANZIERUNG)",
+  "fed_rate": "FED-LEITZINS (FED FUNDS, TÄGLICH)",
+  "us_10y": "US-RENDITE 10 JAHRE",
+  "bund_10y": "RENDITE 10 JAHRE EURORAUM",
+  "us_2y10y": "US-ZINSKURVE 10J MINUS 2J"
+ },
+ "tags": {
+  "national": "@NATIONAL@",
+  "sp500": "S&P 500",
+  "nasdaq": "NASDAQ",
+  "eurostoxx600": "STOXX 600",
+  "sp500_volume": "Mrd.",
+  "gold": "USD/oz",
+  "oil": "USD/bbl",
+  "btc": "USD",
+  "eur_usd": "USD",
+  "ezb_rate": "%",
+  "fed_rate": "%"
+ },
+ "crisis": {
+  "finanzkrise": "FINANZKRISE",
+  "eurokrise": "EURO-SCHULDENKRISE",
+  "corona": "CORONA",
+  "ukraine": "UKRAINE-KRIEG",
+  "iran": "IRAN-KRIEG"
+ },
+ "months": [
+  "Jan.",
+  "Feb.",
+  "März",
+  "Apr.",
+  "Mai",
+  "Juni",
+  "Juli",
+  "Aug.",
+  "Sept.",
+  "Okt.",
+  "Nov.",
+  "Dez."
+ ],
+ "month_initials": "JFMAMJJASOND",
+ "date_format": "%d.%m.%Y",
+ "as_of": "Datenstand",
+ "sources": "Datenquellen: Yahoo Finance (Aktienindizes, Gold, Bitcoin, Umsatz) · FRED, Federal Reserve Bank of St. Louis (Fed Funds, US-Renditen, Brent-Spotpreis) · Europäische Zentralbank (Leitzins, Euro-Referenzkurse, Renditen) · Frankfurter-API (EUR/USD)",
+ "disclaimer": "Nur zur Information, keine Anlageberatung. Die Wertentwicklung der Vergangenheit ist kein verlässlicher Indikator für die künftige Entwicklung. Alle Angaben ohne Gewähr.",
+ "missing_notice": "",
+ "legend_ma": "Gleitender 200-Tage-Durchschnitt",
+ "legend_event": "Ereignis (Punkt auf der Kurve)",
+ "legend_crisis": "Krisenphase",
+ "legend_bold": "Fettdruck: besonders einschneidendes Ereignis"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "dax",
+  "name": "DAX",
+  "symbol": "^GDAXI",
+  "events_file": "events/national_dax.json",
+  "i18n_file": "national_dax.json"
+}
