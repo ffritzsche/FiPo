@@ -39,8 +39,10 @@ SERIES_DEF = {
     "oil": ("fred", "DCOILBRENTEU"),
     "us_2y10y": ("fred_pair", "DGS10", "DGS2"),
     "us_10y": ("fred", "DGS10"),
+    "us_cpi": ("fred_yoy", "CPIAUCSL"),
+    "eu_hicp": ("ecb_series", "ICP/M.U2.N.000000.4.ANR"),
     "ezb_rate": ("ecb_rate",),
-    "bund_10y": ("ecb_yield_10y",),
+    "bund_10y": ("bundesbank_10y",),
     "eur_usd": ("frankfurter",),
     "gold": ("yahoo", "GC=F"),
     "btc": ("yahoo", "BTC-USD"),
@@ -120,9 +122,45 @@ def _fetch_fred_pair(id_long, id_short):
     return normalize_series(merged["l"] - merged["s"])
 
 
+def _fetch_fred_yoy(series_id):
+    """Year-on-year change in percent of a monthly FRED index (e.g. CPI); dated at month start."""
+    level = _fetch_fred(series_id)
+    level = level.resample("MS").last().dropna()
+    return normalize_series(level.pct_change(12, fill_method=None) * 100.0)
+
+
 # ----------------------------------------------------------------------------
 # ECB
 # ----------------------------------------------------------------------------
+def _fetch_ecb_series(flow_key):
+    """Any series of the ECB data portal, e.g. 'ICP/M.U2.N.000000.4.ANR' (euro-area HICP, annual rate)."""
+    url = "https://data-api.ecb.europa.eu/service/data/{}?format=csvdata&startPeriod=2004-01".format(flow_key)
+    df = _read_csv_url(url)
+    s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
+                  index=pd.to_datetime(df["TIME_PERIOD"]))
+    return normalize_series(s)
+
+
+_BUBA_10Y = "BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R10XX.R.A.A._Z._Z.A"
+
+
+def _fetch_bundesbank_10y():
+    """Yield of German federal securities, 10 years residual maturity, daily (Bundesbank).
+    Falls back to the euro-area AAA curve of the ECB."""
+    url = "https://api.statistiken.bundesbank.de/rest/data/{}?startPeriod=2006-01-01".format(_BUBA_10Y)
+    try:
+        resp = requests.get(url, timeout=90, headers=dict(HEADERS, Accept="application/vnd.sdmx.data+csv;version=1.0.0"))
+        resp.raise_for_status()
+        df = pd.read_csv(io.StringIO(resp.text))
+        s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
+                      index=pd.to_datetime(df["TIME_PERIOD"]))
+        s = normalize_series(s)
+        if s.empty:
+            raise RuntimeError("empty")
+        return s
+    except Exception as exc:  # noqa: BLE001
+        log("   Bundesbank API failed ({!r}); using ECB euro-area AAA 10y yield".format(exc))
+        return _fetch_ecb_yield_10y()
 _ECB_PAGE = ("https://www.ecb.europa.eu/stats/policy_and_exchange_rates/"
              "key_ecb_interest_rates/html/index.en.html")
 _ECB_MONTHS = {m: i + 1 for i, m in enumerate(
@@ -243,6 +281,12 @@ def _download(key, settings):
         s = _fetch_fred(kind[1])
     elif name == "fred_pair":
         s = _fetch_fred_pair(kind[1], kind[2])
+    elif name == "fred_yoy":
+        s = _fetch_fred_yoy(kind[1])
+    elif name == "ecb_series":
+        s = _fetch_ecb_series(kind[1])
+    elif name == "bundesbank_10y":
+        s = _fetch_bundesbank_10y()
     elif name == "ecb_rate":
         s = _fetch_ecb_rate()
     elif name == "ecb_yield_10y":

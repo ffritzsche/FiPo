@@ -1,21 +1,49 @@
 {
-  "locale": "de",
-  "national_index": "dax",
-  "format": "A1",
-  "theme": "paper",
-  "data_dir": "data",
-  "output_dir": "output",
-  "date_start": "2006-01-03",
-  "date_end": "auto",
-  "refresh": false,
-  "export": {
-    "files": ["pdf", "png", "svg"]
-  },
-  "crisis_bands": [
-    { "start": "2007-08-09", "end": "2009-03-09", "label_key": "finanzkrise" },
-    { "start": "2010-04-23", "end": "2012-09-06", "label_key": "eurokrise" },
-    { "start": "2020-02-24", "end": "2020-04-30", "label_key": "corona" },
-    { "start": "2022-02-24", "end": "2022-10-12", "label_key": "ukraine" },
-    { "start": "2026-02-28", "end": "2026-04-08", "label_key": "iran" }
+ "locale": "de",
+ "national_index": "dax",
+ "format": "A1",
+ "theme": "paper",
+ "data_dir": "data",
+ "output_dir": "output",
+ "date_start": "2006-01-03",
+ "date_end": "auto",
+ "refresh": false,
+ "export": {
+  "files": [
+   "pdf",
+   "png",
+   "svg"
   ]
+ },
+ "crisis_bands": [
+  {
+   "start": "2007-08-09",
+   "end": "2009-03-09",
+   "label_key": "finanzkrise"
+  },
+  {
+   "start": "2010-04-23",
+   "end": "2012-09-06",
+   "label_key": "eurokrise"
+  },
+  {
+   "start": "2020-02-24",
+   "end": "2020-04-30",
+   "label_key": "corona"
+  },
+  {
+   "start": "2022-02-24",
+   "end": "2022-10-12",
+   "label_key": "ukraine"
+  },
+  {
+   "start": "2026-02-28",
+   "end": "2026-04-08",
+   "label_key": "iran"
+  }
+ ],
+ "event_lines": {
+  "enabled": true,
+  "_doc": "senkrechte Zeitlinie je Ereignis; welche Level je Format: formats.json event_lines_max_level; CLI --event-lines off|all"
+ }
 }

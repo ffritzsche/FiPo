@@ -21,8 +21,9 @@ class Event:
         self.id = raw["id"]
         self.date = pd.Timestamp(raw["date"])
         self.level = int(raw.get("level", 3))
-        self.anchor = raw.get("anchor", "national")
-        self.anchor_alt = list(raw.get("anchor_alt", []))
+        anchors = list(raw.get("anchors") or [raw.get("anchor", "national")] + list(raw.get("anchor_alt", [])))
+        self.anchor = anchors[0]
+        self.anchor_alt = anchors[1:]
         self.precision = raw.get("precision", "day")
         self.text = text
         self.national = national
@@ -38,6 +39,8 @@ def _read_json(path):
 
 def load_ui(settings):
     ui = _read_json(i18n_path(settings.locale, "ui.json"))
+    gpath = i18n_path(settings.locale, "glossary.json")
+    ui["glossary"] = _read_json(gpath)["entries"] if gpath.exists() else []
     name = settings.national_name
 
     def fill(value):

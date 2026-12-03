@@ -26,6 +26,10 @@ def parse_args(argv):
     p.add_argument("--only", help="comma separated export types, e.g. png,pdf")
     p.add_argument("--data-dir", help="directory with the series CSV files")
     p.add_argument("--out", help="output directory")
+    p.add_argument("--event-lines", choices=["format", "off", "all"], default="format",
+                   help="vertical event lines: as configured per format (default), off, or for all events")
+    p.add_argument("--watermark", help="diagonal watermark text (e.g. for previews with test data)")
+    p.add_argument("--suffix", default=None, help="file name suffix")
     return p.parse_args(argv)
 
 
@@ -63,11 +67,15 @@ def main(argv=None):
         if name not in formats:
             raise SystemExit("unknown format {}; available: {}".format(name, ", ".join(formats)))
         print("[plot] {} ({}, {}) ...".format(name, settings.national_name, settings.locale))
-        poster = Poster(settings, name, formats[name], ui, series_cfg, data, events, fonts, theme)
+        poster = Poster(settings, name, formats[name], ui, series_cfg, data, events, fonts, theme,
+                        event_lines=args.event_lines, watermark=args.watermark)
         fig, rep = poster.build()
-        paths = export(fig, settings, name, formats[name], settings.output_dir)
-        print("       events placed {placed}, hidden by relevance {filtered}, without anchor {na}, unplaced {up}".format(
-            placed=rep["placed"], filtered=rep["filtered"], na=len(rep["no_anchor"]), up=len(rep["unplaced"])))
+        suffix = args.suffix if args.suffix is not None else ("_alle-linien" if args.event_lines == "all" else "")
+        paths = export(fig, settings, name, formats[name], settings.output_dir, suffix)
+        print("       events placed {placed} (on alternative curve {alt}), hidden by relevance {filtered}, "
+              "without anchor {na}, unplaced {up}, leader crossings {cr}".format(
+                  placed=rep["placed"], alt=rep["alternative"], filtered=rep["filtered"], na=len(rep["no_anchor"]),
+                  up=len(rep["unplaced"]), cr=rep["crossings_final"]))
         if rep["unplaced"]:
             print("       UNPLACED:", ", ".join(rep["unplaced"]))
         for p in paths:

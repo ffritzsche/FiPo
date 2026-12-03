@@ -35,3 +35,10 @@ def test_no_overlap_between_consecutive_placements():
         boxes.append((x, y, w, h))
         occ.mark_rect(x, y, x + w, y + h)
     assert len(boxes) >= 8
+
+
+def test_segments_cross():
+    from layout import segments_cross
+    assert segments_cross([(0, 0, 10, 10)], 0, 10, 10, 0)
+    assert not segments_cross([(0, 0, 10, 0)], 0, 1, 10, 1)
+    assert not segments_cross([(0, 0, 5, 5)], 5, 5, 10, 0)      # shared end point only

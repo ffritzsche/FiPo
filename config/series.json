@@ -1,57 +1,511 @@
 {
-  "_doc": "Blöcke (von oben nach unten) und Reihen. level: 1 = unverzichtbar, 2 = wichtig, 3 = Detail. band = vertikaler Anteil des Blocks, in den die Reihe skaliert wird (überlagerte Reihen mit eigener Skala am Rand wie in der Vorlage). role: Linienstil aus dem Theme. axis: side left/right, col 0 = am Plotrand, 1 = weiter außen; grid = Rasterlinien über die volle Breite. label: direkte Beschriftung auf der Kurve (date, pos above/below, dy in mm bei Maßstab A1).",
-  "blocks": [
-    { "id": "equity",      "weight": 46 },
-    { "id": "volume",      "weight": 6 },
-    { "id": "commodities", "weight": 17 },
-    { "id": "crypto",      "weight": 8 },
-    { "id": "fx",          "weight": 9 },
-    { "id": "rates",       "weight": 14 }
-  ],
-  "series": [
-    { "key": "national", "block": "equity", "level": 1, "scale": "log", "band": [0.16, 0.60],
-      "ticks": [4000, 6000, 8000, 10000, 15000, 20000, 25000], "axis": { "side": "left", "col": 0 }, "grid": true,
-      "role": "ink", "ma200": true, "label": { "date": "2012-09-01", "pos": "above", "dy": 4 } },
-    { "key": "sp500", "block": "equity", "level": 1, "scale": "log", "band": [0.34, 0.80],
-      "ticks": [1000, 2000, 3000, 5000, 7500], "axis": { "side": "right", "col": 0 },
-      "role": "ink2", "ma200": true, "label": { "date": "2011-03-01", "pos": "above", "dy": 4 } },
-    { "key": "nasdaq", "block": "equity", "level": 2, "scale": "log", "band": [0.50, 0.99],
-      "ticks": [2000, 3000, 5000, 10000, 20000], "axis": { "side": "right", "col": 1 },
-      "role": "ink3", "label": { "date": "2013-03-01", "pos": "above", "dy": 4 } },
-    { "key": "eurostoxx600", "block": "equity", "level": 2, "scale": "log", "band": [0.00, 0.30],
-      "ticks": [200, 300, 400, 500, 600], "axis": { "side": "left", "col": 1 },
-      "role": "ink4", "label": { "date": "2012-03-01", "pos": "below", "dy": 4 } },
-
-    { "key": "sp500_volume", "block": "volume", "level": 3, "scale": "linear", "band": [0.0, 1.0], "kind": "bars",
-      "div": 1000000000, "ticks": [2, 4, 6], "axis": { "side": "left", "col": 0 }, "grid": true,
-      "role": "ink3", "label": { "date": "2007-01-01", "pos": "above", "dy": 2 } },
-
-    { "key": "gold", "block": "commodities", "level": 2, "scale": "log", "band": [0.42, 0.98],
-      "ticks": [600, 1000, 2000, 3000, 5000], "axis": { "side": "left", "col": 0 }, "grid": true,
-      "role": "ink", "label": { "date": "2009-06-01", "pos": "above", "dy": 4 } },
-    { "key": "oil", "block": "commodities", "level": 2, "scale": "linear", "band": [0.00, 0.40], "range": [0, 150],
-      "ticks": [0, 50, 100, 150], "axis": { "side": "right", "col": 0 },
-      "role": "ink3", "label": { "date": "2012-03-01", "pos": "above", "dy": 3 } },
-
-    { "key": "btc", "block": "crypto", "level": 3, "scale": "log", "band": [0.04, 0.96],
-      "ticks": [100, 1000, 10000, 100000], "axis": { "side": "left", "col": 0 }, "grid": true,
-      "role": "ink", "label": { "date": "2015-12-01", "pos": "above", "dy": 3 } },
-
-    { "key": "eur_usd", "block": "fx", "level": 1, "scale": "linear", "band": [0.05, 0.95], "range": [0.92, 1.64],
-      "ticks": [1.0, 1.2, 1.4, 1.6], "axis": { "side": "left", "col": 0 }, "grid": true,
-      "role": "red", "label": { "date": "2012-12-01", "pos": "above", "dy": 3 } },
-
-    { "key": "ezb_rate", "block": "rates", "level": 1, "scale": "linear", "band": [0.0, 1.0], "range": [-1.5, 6.5],
-      "ticks": [-1, 0, 1, 2, 3, 4, 5, 6], "axis": { "side": "left", "col": 0 }, "grid": true,
-      "role": "red", "label": { "date": "2016-09-01", "pos": "above", "dy": 3 } },
-    { "key": "fed_rate", "block": "rates", "level": 1, "scale": "linear", "band": [0.0, 1.0], "range": [-1.5, 6.5],
-      "ticks": [-1, 0, 1, 2, 3, 4, 5, 6], "axis": { "side": "right", "col": 0 },
-      "role": "ink", "label": { "date": "2019-06-01", "pos": "above", "dy": 3 } },
-    { "key": "us_10y", "block": "rates", "level": 2, "scale": "linear", "band": [0.0, 1.0], "range": [-1.5, 6.5],
-      "ticks": [], "axis": null, "role": "ink3", "label": { "date": "2012-12-01", "pos": "above", "dy": 2 } },
-    { "key": "bund_10y", "block": "rates", "level": 2, "scale": "linear", "band": [0.0, 1.0], "range": [-1.5, 6.5],
-      "ticks": [], "axis": null, "role": "ink2dash", "label": { "date": "2019-03-01", "pos": "below", "dy": 3 } },
-    { "key": "us_2y10y", "block": "rates", "level": 2, "scale": "linear", "band": [0.0, 1.0], "range": [-1.5, 6.5],
-      "ticks": [], "axis": null, "role": "ink4", "zero_line": true, "label": { "date": "2022-10-01", "pos": "below", "dy": 3 } }
-  ]
+ "_doc": "Blöcke (von oben nach unten) und Reihen. level: 1 = unverzichtbar, 2 = wichtig, 3 = Detail. band = vertikaler Anteil des Blocks, in den die Reihe skaliert wird (überlagerte Reihen mit eigener Skala am Rand wie in der Vorlage). role: Linienstil aus dem Theme. axis: side left/right, col 0 = am Plotrand, 1 = weiter außen; grid = Rasterlinien über die volle Breite. label: direkte Beschriftung auf der Kurve (date, pos above/below, dy in mm bei Maßstab A1). enabled:false blendet eine Reihe dauerhaft aus. step: Monatswerte als Treppe. target_line: gestrichelte Ziellinie (z. B. 2-%-Inflationsziel). fill_negative: Fläche unter null einfärben (Inversion). Achsenbeschriftung und Raster gelten nur innerhalb des eigenen Bandes, so können mehrere Skalen übereinander in einem Block stehen.",
+ "blocks": [
+  {
+   "id": "equity",
+   "weight": 46
+  },
+  {
+   "id": "volume",
+   "weight": 6
+  },
+  {
+   "id": "commodities",
+   "weight": 17
+  },
+  {
+   "id": "crypto",
+   "weight": 8
+  },
+  {
+   "id": "fx",
+   "weight": 9
+  },
+  {
+   "id": "rates",
+   "weight": 26
+  },
+  {
+   "id": "curve",
+   "weight": 7
+  }
+ ],
+ "series": [
+  {
+   "key": "national",
+   "block": "equity",
+   "level": 1,
+   "scale": "log",
+   "band": [
+    0.16,
+    0.6
+   ],
+   "ticks": [
+    4000,
+    6000,
+    8000,
+    10000,
+    15000,
+    20000,
+    25000
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "ink",
+   "ma200": true,
+   "label": {
+    "date": "2012-09-01",
+    "pos": "above",
+    "dy": 4
+   }
+  },
+  {
+   "key": "sp500",
+   "block": "equity",
+   "level": 1,
+   "scale": "log",
+   "band": [
+    0.34,
+    0.8
+   ],
+   "ticks": [
+    1000,
+    2000,
+    3000,
+    5000,
+    7500
+   ],
+   "axis": {
+    "side": "right",
+    "col": 0
+   },
+   "role": "ink2",
+   "ma200": true,
+   "label": {
+    "date": "2011-03-01",
+    "pos": "above",
+    "dy": 4
+   }
+  },
+  {
+   "key": "nasdaq",
+   "block": "equity",
+   "level": 2,
+   "scale": "log",
+   "band": [
+    0.5,
+    0.99
+   ],
+   "ticks": [
+    2000,
+    3000,
+    5000,
+    10000,
+    20000
+   ],
+   "axis": {
+    "side": "right",
+    "col": 1
+   },
+   "role": "ink3",
+   "label": {
+    "date": "2013-03-01",
+    "pos": "above",
+    "dy": 4
+   }
+  },
+  {
+   "key": "eurostoxx600",
+   "block": "equity",
+   "level": 2,
+   "scale": "log",
+   "band": [
+    0.0,
+    0.3
+   ],
+   "ticks": [
+    200,
+    300,
+    400,
+    500,
+    600
+   ],
+   "axis": {
+    "side": "left",
+    "col": 1
+   },
+   "role": "ink4",
+   "label": {
+    "date": "2012-03-01",
+    "pos": "below",
+    "dy": 4
+   }
+  },
+  {
+   "key": "sp500_volume",
+   "block": "volume",
+   "level": 3,
+   "scale": "linear",
+   "band": [
+    0.0,
+    1.0
+   ],
+   "kind": "bars",
+   "div": 1000000000,
+   "ticks": [
+    2,
+    4,
+    6
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "ink3",
+   "label": {
+    "date": "2007-01-01",
+    "pos": "above",
+    "dy": 2
+   }
+  },
+  {
+   "key": "gold",
+   "block": "commodities",
+   "level": 2,
+   "scale": "log",
+   "band": [
+    0.42,
+    0.98
+   ],
+   "ticks": [
+    600,
+    1000,
+    2000,
+    3000,
+    5000
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "ink",
+   "label": {
+    "date": "2009-06-01",
+    "pos": "above",
+    "dy": 4
+   }
+  },
+  {
+   "key": "oil",
+   "block": "commodities",
+   "level": 2,
+   "scale": "linear",
+   "band": [
+    0.0,
+    0.4
+   ],
+   "range": [
+    0,
+    150
+   ],
+   "ticks": [
+    0,
+    50,
+    100,
+    150
+   ],
+   "axis": {
+    "side": "right",
+    "col": 0
+   },
+   "role": "ink3",
+   "label": {
+    "date": "2012-03-01",
+    "pos": "above",
+    "dy": 3
+   }
+  },
+  {
+   "key": "btc",
+   "block": "crypto",
+   "level": 3,
+   "scale": "log",
+   "band": [
+    0.04,
+    0.96
+   ],
+   "ticks": [
+    100,
+    1000,
+    10000,
+    100000
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "ink",
+   "label": {
+    "date": "2015-12-01",
+    "pos": "above",
+    "dy": 3
+   },
+   "enabled": false
+  },
+  {
+   "key": "eur_usd",
+   "block": "fx",
+   "level": 1,
+   "scale": "linear",
+   "band": [
+    0.05,
+    0.95
+   ],
+   "range": [
+    0.92,
+    1.64
+   ],
+   "ticks": [
+    1.0,
+    1.2,
+    1.4,
+    1.6
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "red",
+   "label": {
+    "date": "2012-12-01",
+    "pos": "above",
+    "dy": 3
+   }
+  },
+  {
+   "key": "us_cpi",
+   "block": "rates",
+   "level": 1,
+   "scale": "linear",
+   "band": [
+    0.6,
+    0.99
+   ],
+   "range": [
+    -3,
+    11
+   ],
+   "ticks": [
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "step": true,
+   "axis": {
+    "side": "right",
+    "col": 0
+   },
+   "grid": true,
+   "role": "ink2",
+   "label": {
+    "date": "2013-06-01",
+    "pos": "above",
+    "dy": 3
+   }
+  },
+  {
+   "key": "eu_hicp",
+   "block": "rates",
+   "level": 1,
+   "scale": "linear",
+   "band": [
+    0.6,
+    0.99
+   ],
+   "range": [
+    -3,
+    11
+   ],
+   "ticks": [
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+   ],
+   "step": true,
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "role": "red",
+   "target_line": 2,
+   "label": {
+    "date": "2010-06-01",
+    "pos": "below",
+    "dy": 3
+   }
+  },
+  {
+   "key": "ezb_rate",
+   "block": "rates",
+   "level": 1,
+   "scale": "linear",
+   "band": [
+    0.0,
+    0.54
+   ],
+   "range": [
+    -1.2,
+    6.2
+   ],
+   "ticks": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "red",
+   "label": {
+    "date": "2016-09-01",
+    "pos": "above",
+    "dy": 3
+   }
+  },
+  {
+   "key": "fed_rate",
+   "block": "rates",
+   "level": 1,
+   "scale": "linear",
+   "band": [
+    0.0,
+    0.54
+   ],
+   "range": [
+    -1.2,
+    6.2
+   ],
+   "ticks": [
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "axis": {
+    "side": "right",
+    "col": 0
+   },
+   "role": "ink",
+   "label": {
+    "date": "2019-06-01",
+    "pos": "above",
+    "dy": 3
+   },
+   "grid": true
+  },
+  {
+   "key": "us_10y",
+   "block": "rates",
+   "level": 2,
+   "scale": "linear",
+   "band": [
+    0.0,
+    0.54
+   ],
+   "range": [
+    -1.2,
+    6.2
+   ],
+   "ticks": [],
+   "axis": null,
+   "role": "ink_dash",
+   "label": {
+    "date": "2012-12-01",
+    "pos": "above",
+    "dy": 2
+   }
+  },
+  {
+   "key": "bund_10y",
+   "block": "rates",
+   "level": 2,
+   "scale": "linear",
+   "band": [
+    0.0,
+    0.54
+   ],
+   "range": [
+    -1.2,
+    6.2
+   ],
+   "ticks": [],
+   "axis": null,
+   "role": "red_dash",
+   "label": {
+    "date": "2019-03-01",
+    "pos": "below",
+    "dy": 3
+   }
+  },
+  {
+   "key": "us_2y10y",
+   "block": "curve",
+   "level": 2,
+   "scale": "linear",
+   "band": [
+    0.04,
+    0.96
+   ],
+   "range": [
+    -1.4,
+    3.2
+   ],
+   "ticks": [
+    -1,
+    0,
+    1,
+    2,
+    3
+   ],
+   "axis": {
+    "side": "left",
+    "col": 0
+   },
+   "grid": true,
+   "role": "ink3",
+   "zero_line": true,
+   "fill_negative": true,
+   "label": {
+    "date": "2014-06-01",
+    "pos": "above",
+    "dy": 2
+   }
+  }
+ ]
 }

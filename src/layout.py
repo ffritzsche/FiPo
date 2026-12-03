@@ -177,6 +177,58 @@ class Occupancy:
         return best
 
 
+    def topk(self, variants, region, cost_fn, k=40):
+        """Like ``best`` but returns up to ``k`` cheapest free positions per variant:
+        list of (cost, payload, x, y, w, h)."""
+        out = []
+        for w, h, payload in variants:
+            found = self.window_free(w, h, region)
+            if found is None:
+                continue
+            ii, jj, free = found
+            if not free.any():
+                continue
+            bx0 = self.x0 + jj[free] * self.c
+            by0 = self.y0 + ii[free] * self.c
+            cost = cost_fn(bx0, by0, w, h)
+            n = min(k, len(cost))
+            idx = np.argpartition(cost, n - 1)[:n]
+            out.extend((float(cost[i]), payload, float(bx0[i]), float(by0[i]), w, h) for i in idx)
+        out.sort(key=lambda t: t[0])
+        return out
+
+    def hits_along(self, xa, ya, xb, yb, skip_start=0.0, skip_end=0.0, step=0.4):
+        """Number of separate occupied runs crossed by the segment (a -> b), ignoring the first
+        ``skip_start`` and last ``skip_end`` millimetres."""
+        length = math.hypot(xb - xa, yb - ya)
+        if length <= skip_start + skip_end + 1e-6:
+            return 0
+        t = np.arange(skip_start, length - skip_end, step) / length
+        px, py = xa + (xb - xa) * t, ya + (yb - ya) * t
+        inside = (px >= self.x0) & (px < self.x1) & (py >= self.y0) & (py < self.y1)
+        occ = np.zeros(len(t), dtype=bool)
+        occ[inside] = self.g[self._iy(py[inside]), self._ix(px[inside])]
+        return int(np.count_nonzero(np.diff(np.concatenate([[0], occ.astype(int)])) == 1))
+
+
+def segments_cross(segs, xa, ya, xb, yb):
+    """True if segment a-b properly intersects any of ``segs`` (n x 4 array: x1, y1, x2, y2).
+    Shared end points (touching) do not count."""
+    if len(segs) == 0:
+        return False
+    s = np.asarray(segs, float)
+    p1x, p1y, p2x, p2y = s[:, 0], s[:, 1], s[:, 2], s[:, 3]
+
+    def orient(ax_, ay_, bx_, by_, cx_, cy_):
+        return (bx_ - ax_) * (cy_ - ay_) - (by_ - ay_) * (cx_ - ax_)
+    d1 = orient(xa, ya, xb, yb, p1x, p1y)
+    d2 = orient(xa, ya, xb, yb, p2x, p2y)
+    d3 = orient(p1x, p1y, p2x, p2y, xa, ya)
+    d4 = orient(p1x, p1y, p2x, p2y, xb, yb)
+    eps = 1e-9
+    return bool(np.any((d1 * d2 < -eps) & (d3 * d4 < -eps)))
+
+
 def nearest_point_distance(bx0, by0, w, h, ax, ay, xweight=1.35):
     dx = np.maximum(np.maximum(bx0 - ax, ax - (bx0 + w)), 0.0)
     dy = np.maximum(np.maximum(by0 - ay, ay - (by0 + h)), 0.0)

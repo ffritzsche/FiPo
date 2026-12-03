@@ -4,9 +4,9 @@
  "subtitle": "Aktienindizes, Zinsen, Währungen und Rohstoffe – und die Ereignisse, die sie bewegten",
  "notes_title": "Anmerkungen",
  "notes": [
-  "Alle Reihen sind Tagesschlusskurse bzw. Tageswerte. Aktienindizes, Gold und Bitcoin sind logarithmisch skaliert; jede Reihe besitzt ihre eigene Skala am Rand.",
-  "Die dünne graue Linie zeigt den gleitenden 200-Tage-Durchschnitt. Die Zinsen im unteren Block teilen sich eine gemeinsame Prozent-Skala.",
-  "Jeder Ereignistext steht in der Nähe der Kursbewegung, auf die er sich bezieht; ein feiner Strich verbindet Text und Kurve. Fette Texte markieren besonders einschneidende Ereignisse."
+  "Alle Reihen sind Tagesschlusskurse bzw. Tageswerte, Inflationsraten Monatswerte (Veränderung zum Vorjahresmonat). Aktienindizes und Gold sind logarithmisch skaliert; jede Reihe hat ihre eigene Skala am Rand.",
+  "Die dünne graue Linie zeigt den gleitenden 200-Tage-Durchschnitt. Im Zinsblock stehen oben die Inflationsraten (eigene Skala), darunter Leitzinsen und 10-jährige Renditen auf gemeinsamer Prozent-Skala. Rot = Euroraum, Schwarz = USA.",
+  "Jeder Ereignistext steht an der Kurve, die er am stärksten betrifft; ein feiner Strich verbindet Text und Kurve. Die senkrechte Linie zeigt den Zeitpunkt in allen Reihen. Fette Texte markieren besonders einschneidende Ereignisse."
  ],
  "series": {
   "national": "@NATIONAL@",
@@ -21,8 +21,10 @@
   "ezb_rate": "EZB-LEITZINS (HAUPTREFINANZIERUNG)",
   "fed_rate": "FED-LEITZINS (FED FUNDS, TÄGLICH)",
   "us_10y": "US-RENDITE 10 JAHRE",
-  "bund_10y": "RENDITE 10 JAHRE EURORAUM",
-  "us_2y10y": "US-ZINSKURVE 10J MINUS 2J"
+  "bund_10y": "BUNDESANLEIHE 10 JAHRE",
+  "us_2y10y": "US-ZINSKURVE: RENDITE 10J MINUS 2J",
+  "us_cpi": "INFLATION USA (VPI, Vorjahr)",
+  "eu_hicp": "INFLATION EURORAUM (HVPI, Vorjahr)"
  },
  "tags": {
   "national": "@NATIONAL@",
@@ -34,8 +36,11 @@
   "oil": "USD/bbl",
   "btc": "USD",
   "eur_usd": "USD",
-  "ezb_rate": "%",
-  "fed_rate": "%"
+  "ezb_rate": "% Zins",
+  "fed_rate": "% Zins",
+  "us_cpi": "% Infl.",
+  "eu_hicp": "% Infl.",
+  "us_2y10y": "PP"
  },
  "crisis": {
   "finanzkrise": "FINANZKRISE",
@@ -61,11 +66,14 @@
  "month_initials": "JFMAMJJASOND",
  "date_format": "%d.%m.%Y",
  "as_of": "Datenstand",
- "sources": "Datenquellen: Yahoo Finance (Aktienindizes, Gold, Bitcoin, Umsatz) · FRED, Federal Reserve Bank of St. Louis (Fed Funds, US-Renditen, Brent-Spotpreis) · Europäische Zentralbank (Leitzins, Euro-Referenzkurse, Renditen) · Frankfurter-API (EUR/USD)",
+ "sources": "Datenquellen: Yahoo Finance (Aktienindizes, Gold, Umsatz) · FRED, Federal Reserve Bank of St. Louis (Fed Funds, US-Renditen, US-Verbraucherpreise, Brent-Spotpreis) · Europäische Zentralbank (Leitzins, HVPI, Euro-Referenzkurse) · Deutsche Bundesbank (Rendite Bundesanleihen) · Frankfurter-API (EUR/USD)",
  "disclaimer": "Nur zur Information, keine Anlageberatung. Die Wertentwicklung der Vergangenheit ist kein verlässlicher Indikator für die künftige Entwicklung. Alle Angaben ohne Gewähr.",
  "missing_notice": "",
  "legend_ma": "Gleitender 200-Tage-Durchschnitt",
- "legend_event": "Ereignis (Punkt auf der Kurve)",
+ "legend_event": "Ereignis: Punkt auf der Kurve, senkrechte Zeitlinie",
  "legend_crisis": "Krisenphase",
- "legend_bold": "Fettdruck: besonders einschneidendes Ereignis"
+ "legend_bold": "Fettdruck: besonders einschneidendes Ereignis",
+ "target_label": "Inflationsziel 2 %",
+ "inversion_label": "invertiert",
+ "glossary_title": "Glossar"
 }

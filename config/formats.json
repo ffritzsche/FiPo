@@ -1,6 +1,36 @@
 {
-  "_doc": "Posterformate (Querformat). 'scale' skaliert Schriften, Linien und Abstände relativ zu A1. 'events_max_level' / 'series_max_level': nur Ereignisse bzw. Reihen mit relevance <= Wert werden gezeigt (1 = unverzichtbar, 2 = wichtig, 3 = Detail).",
-  "A0": { "width_mm": 1189, "height_mm": 841, "scale": 1.4142, "events_max_level": 3, "series_max_level": 3, "png_dpi": 100, "month_letters": true },
-  "A1": { "width_mm": 841,  "height_mm": 594, "scale": 1.0,    "events_max_level": 3, "series_max_level": 3, "png_dpi": 150, "month_letters": true },
-  "A2": { "width_mm": 594,  "height_mm": 420, "scale": 0.84,   "events_max_level": 2, "series_max_level": 2, "png_dpi": 200, "month_letters": true }
+ "_doc": "Posterformate (Querformat). 'scale' skaliert Schriften, Linien und Abstände relativ zu A1. 'events_max_level' / 'series_max_level': nur Ereignisse bzw. Reihen mit relevance <= Wert werden gezeigt (1 = unverzichtbar, 2 = wichtig, 3 = Detail). A0 nutzt bewusst einen etwas kleineren Maßstab als 1,41, damit mehr Detail-Ereignisse Platz finden. event_lines_max_level: bis zu welchem Level senkrechte Ereignislinien gezeichnet werden. glossary_cols: Spalten des Glossars im Fuß.",
+ "A0": {
+  "width_mm": 1189,
+  "height_mm": 841,
+  "scale": 1.25,
+  "events_max_level": 3,
+  "series_max_level": 3,
+  "png_dpi": 100,
+  "month_letters": true,
+  "event_lines_max_level": 2,
+  "glossary_cols": 4
+ },
+ "A1": {
+  "width_mm": 841,
+  "height_mm": 594,
+  "scale": 1.0,
+  "events_max_level": 3,
+  "series_max_level": 3,
+  "png_dpi": 150,
+  "month_letters": true,
+  "event_lines_max_level": 2,
+  "glossary_cols": 4
+ },
+ "A2": {
+  "width_mm": 594,
+  "height_mm": 420,
+  "scale": 0.84,
+  "events_max_level": 2,
+  "series_max_level": 2,
+  "png_dpi": 200,
+  "month_letters": true,
+  "event_lines_max_level": 1,
+  "glossary_cols": 3
+ }
 }

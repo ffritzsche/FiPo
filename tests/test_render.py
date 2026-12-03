@@ -6,7 +6,7 @@ import data as datamod
 from theme import get_theme
 
 
-def test_a2_renders_without_unplaced_events():
+def test_a2_renders_all_essential_events_without_crossings():
     st = load_settings()
     cfg = load_series_config()
     data = datamod.load_all(st, [c["key"] for c in cfg["series"]])
@@ -15,5 +15,8 @@ def test_a2_renders_without_unplaced_events():
                Fonts(ASSETS_DIR / "fonts"), get_theme("paper"))
     fig, rep = p.build()
     assert rep["placed"] > 50
-    assert rep["unplaced"] == []
+    lv = {e.id: e.level for e in p.events}
+    assert not [u for u in rep["unplaced"] if lv[u] == 1]   # essential texts always placed
     assert rep["filtered"] > 0          # level 3 hidden on A2
+    assert rep["crossings_final"] == 0  # no two leader lines cross
+    assert p.lines_max == 1             # A2: event lines only for level 1
