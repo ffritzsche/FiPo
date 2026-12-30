@@ -1626,6 +1626,16 @@
    ]
   },
   {
+   "id": "us_infl_2026",
+   "date": "2026-05-15",
+   "level": 2,
+   "anchors": [
+    "us_cpi",
+    "fed_rate"
+   ],
+   "precision": "month"
+  },
+  {
    "id": "ezb_2026_jun",
    "date": "2026-06-11",
    "level": 1,
@@ -1665,6 +1675,16 @@
    ]
   },
   {
+   "id": "bund_2026",
+   "date": "2026-09-15",
+   "level": 2,
+   "anchors": [
+    "bund_10y",
+    "ezb_rate"
+   ],
+   "precision": "month"
+  },
+  {
    "id": "fed_2026_sep",
    "date": "2026-09-16",
    "level": 1,
@@ -1672,6 +1692,87 @@
     "fed_rate",
     "us_10y",
     "us_2y10y"
+   ]
+  },
+  {
+   "id": "sp_rekord_2026",
+   "date": "2026-10-06",
+   "level": 2,
+   "anchors": [
+    "sp500",
+    "nasdaq"
+   ]
+  },
+  {
+   "id": "oel_okt_2026",
+   "date": "2026-10-20",
+   "level": 2,
+   "anchors": [
+    "oil",
+    "gold"
+   ]
+  },
+  {
+   "id": "midterms_2026",
+   "date": "2026-11-04",
+   "level": 1,
+   "anchors": [
+    "sp500",
+    "nasdaq"
+   ]
+  },
+  {
+   "id": "tech_crash_2026",
+   "date": "2026-11-05",
+   "level": 1,
+   "anchors": [
+    "nasdaq",
+    "sp500"
+   ]
+  },
+  {
+   "id": "anthropic_ipo_2026",
+   "date": "2026-11-19",
+   "level": 2,
+   "anchors": [
+    "nasdaq",
+    "sp500"
+   ]
+  },
+  {
+   "id": "ki_crash_2026",
+   "date": "2026-11-20",
+   "level": 2,
+   "anchors": [
+    "nasdaq",
+    "sp500"
+   ]
+  },
+  {
+   "id": "euro_tief_2026",
+   "date": "2026-12-03",
+   "level": 2,
+   "anchors": [
+    "eur_usd",
+    "ezb_rate"
+   ]
+  },
+  {
+   "id": "fed_2026_dez",
+   "date": "2026-12-09",
+   "level": 1,
+   "anchors": [
+    "fed_rate",
+    "us_cpi"
+   ]
+  },
+  {
+   "id": "ezb_2026_dez",
+   "date": "2026-12-17",
+   "level": 1,
+   "anchors": [
+    "ezb_rate",
+    "eu_hicp"
    ]
   }
  ]
