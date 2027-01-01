@@ -40,10 +40,11 @@ SERIES_DEF = {
     "us_2y10y": ("fred_pair", "DGS10", "DGS2"),
     "us_10y": ("fred", "DGS10"),
     "us_cpi": ("fred_yoy", "CPIAUCSL"),
-    "eu_hicp": ("ecb_series", "ICP/M.U2.N.000000.4.ANR"),
+    # since 2026 the ECB publishes HICP in the new dataflow HICP (base 2025=100); older data in ICP
+    "eu_hicp": ("ecb_series", "HICP/M.U2.N.000000.4D0.ANR", "ICP/M.U2.N.000000.4.ANR"),
     "ezb_rate": ("ecb_rate",),
     "bund_10y": ("bundesbank_10y",),
-    "eur_usd": ("frankfurter",),
+    "eur_usd": ("ecb_series", "EXR/D.USD.EUR.SP00.A"),   # ECB reference rate (free reuse with source)
     "gold": ("yahoo", "GC=F"),
     "btc": ("yahoo", "BTC-USD"),
     "nasdaq": ("yahoo", "^IXIC"),
@@ -132,12 +133,23 @@ def _fetch_fred_yoy(series_id):
 # ----------------------------------------------------------------------------
 # ECB
 # ----------------------------------------------------------------------------
-def _fetch_ecb_series(flow_key):
-    """Any series of the ECB data portal, e.g. 'ICP/M.U2.N.000000.4.ANR' (euro-area HICP, annual rate)."""
-    url = "https://data-api.ecb.europa.eu/service/data/{}?format=csvdata&startPeriod=2004-01".format(flow_key)
-    df = _read_csv_url(url)
-    s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
-                  index=pd.to_datetime(df["TIME_PERIOD"]))
+def _fetch_ecb_series(*flow_keys):
+    """Series of the ECB data portal, e.g. 'EXR/D.USD.EUR.SP00.A'. With several keys the first is
+    preferred and the others only fill in older periods (e.g. a renamed dataflow)."""
+    parts = []
+    for flow_key in flow_keys:
+        url = "https://data-api.ecb.europa.eu/service/data/{}?format=csvdata&startPeriod=2004-01".format(flow_key)
+        try:
+            df = _read_csv_url(url)
+            parts.append(normalize_series(pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
+                                                    index=pd.to_datetime(df["TIME_PERIOD"]))))
+        except Exception as exc:  # noqa: BLE001
+            log("   ECB series {} failed ({!r})".format(flow_key, exc))
+    if not parts:
+        raise RuntimeError("no ECB series available: {}".format(flow_keys))
+    s = parts[0]
+    for older in parts[1:]:
+        s = s.combine_first(older[older.index < s.index.min()])
     return normalize_series(s)
 
 
@@ -151,7 +163,7 @@ def _fetch_bundesbank_10y():
     try:
         resp = requests.get(url, timeout=90, headers=dict(HEADERS, Accept="application/vnd.sdmx.data+csv;version=1.0.0"))
         resp.raise_for_status()
-        df = pd.read_csv(io.StringIO(resp.text))
+        df = pd.read_csv(io.StringIO(resp.content.decode("utf-8-sig")), sep=";", na_values=["."])
         s = pd.Series(pd.to_numeric(df["OBS_VALUE"], errors="coerce").values,
                       index=pd.to_datetime(df["TIME_PERIOD"]))
         s = normalize_series(s)
@@ -284,7 +296,7 @@ def _download(key, settings):
     elif name == "fred_yoy":
         s = _fetch_fred_yoy(kind[1])
     elif name == "ecb_series":
-        s = _fetch_ecb_series(kind[1])
+        s = _fetch_ecb_series(*kind[1:])
     elif name == "bundesbank_10y":
         s = _fetch_bundesbank_10y()
     elif name == "ecb_rate":

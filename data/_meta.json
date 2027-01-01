@@ -1,0 +1,162 @@
+{
+ "national_dax": {
+  "source": [
+   "yahoo",
+   "^GDAXI"
+  ],
+  "fetched_at": "2027-01-01T18:30:26",
+  "first": "2006-01-03",
+  "last": "2026-12-30",
+  "rows": 5327
+ },
+ "sp500": {
+  "source": [
+   "yahoo",
+   "^GSPC"
+  ],
+  "fetched_at": "2027-01-01T18:30:26",
+  "first": "2006-01-03",
+  "last": "2026-12-31",
+  "rows": 5282
+ },
+ "nasdaq": {
+  "source": [
+   "yahoo",
+   "^IXIC"
+  ],
+  "fetched_at": "2027-01-01T18:30:28",
+  "first": "2006-01-03",
+  "last": "2026-12-31",
+  "rows": 5282
+ },
+ "eurostoxx600": {
+  "source": [
+   "yahoo",
+   "^STOXX"
+  ],
+  "fetched_at": "2027-01-01T18:30:30",
+  "first": "2006-01-03",
+  "last": "2026-12-31",
+  "rows": 5270
+ },
+ "sp500_volume": {
+  "source": [
+   "yahoo_volume",
+   "^GSPC"
+  ],
+  "fetched_at": "2027-01-01T18:30:30",
+  "first": "2006-01-03",
+  "last": "2026-12-31",
+  "rows": 5281
+ },
+ "gold": {
+  "source": [
+   "yahoo",
+   "GC=F"
+  ],
+  "fetched_at": "2027-01-01T18:30:31",
+  "first": "2006-01-03",
+  "last": "2026-12-31",
+  "rows": 5281
+ },
+ "oil": {
+  "source": [
+   "fred",
+   "DCOILBRENTEU"
+  ],
+  "fetched_at": "2027-01-01T18:32:15",
+  "first": "2006-01-03",
+  "last": "2026-12-29",
+  "rows": 5279
+ },
+ "btc": {
+  "source": [
+   "yahoo",
+   "BTC-USD"
+  ],
+  "fetched_at": "2027-01-01T18:32:15",
+  "first": "2014-09-17",
+  "last": "2027-01-01",
+  "rows": 4490
+ },
+ "us_cpi": {
+  "source": [
+   "fred_yoy",
+   "CPIAUCSL"
+  ],
+  "fetched_at": "2027-01-01T18:34:00",
+  "first": "2006-02-01",
+  "last": "2026-11-01",
+  "rows": 249
+ },
+ "eu_hicp": {
+  "source": [
+   "ecb_series",
+   "HICP/M.U2.N.000000.4D0.ANR",
+   "ICP/M.U2.N.000000.4.ANR"
+  ],
+  "fetched_at": "2027-01-01T18:45:47",
+  "first": "2006-02-01",
+  "last": "2026-11-01",
+  "rows": 250
+ },
+ "ezb_rate": {
+  "source": [
+   "ecb_rate"
+  ],
+  "fetched_at": "2027-01-01T18:34:05",
+  "first": "2006-01-03",
+  "last": "2027-01-01",
+  "rows": 7669
+ },
+ "fed_rate": {
+  "source": [
+   "fred",
+   "DFF"
+  ],
+  "fetched_at": "2027-01-01T18:35:48",
+  "first": "2006-01-03",
+  "last": "2026-12-30",
+  "rows": 7667
+ },
+ "us_10y": {
+  "source": [
+   "fred",
+   "DGS10"
+  ],
+  "fetched_at": "2027-01-01T18:37:32",
+  "first": "2006-01-03",
+  "last": "2026-12-30",
+  "rows": 5252
+ },
+ "bund_10y": {
+  "source": [
+   "bundesbank_10y"
+  ],
+  "fetched_at": "2027-01-01T18:45:55",
+  "first": "2006-01-03",
+  "last": "2026-12-30",
+  "rows": 5330
+ },
+ "us_2y10y": {
+  "source": [
+   "fred_pair",
+   "DGS10",
+   "DGS2"
+  ],
+  "fetched_at": "2027-01-01T18:41:03",
+  "first": "2006-01-03",
+  "last": "2026-12-30",
+  "rows": 5252
+ },
+ "eur_usd": {
+  "source": [
+   "ecb_series",
+   "EXR/D.USD.EUR.SP00.A"
+  ],
+  "fetched_at": "2027-01-01T18:45:54",
+  "first": "2006-01-03",
+  "last": "2026-12-31",
+  "rows": 5374
+ }
+}

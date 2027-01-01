@@ -1,4 +1,4 @@
-# Datenquellen und Lizenzlage (Stand 30.12.2026)
+# Datenquellen und Lizenzlage (Stand 01.01.2027, Daten bis 30.12.2026)
 
 Keine Rechtsberatung – vor dem Verkauf mit einer Anwältin/einem Anwalt (Marken-/Urheberrecht) prüfen.
 
@@ -6,8 +6,8 @@ Keine Rechtsberatung – vor dem Verkauf mit einer Anwältin/einem Anwalt (Marke
 
 | Reihe | Abruf heute | Rechteinhaber der Daten | Kommerzielle Nutzung |
 |---|---|---|---|
-| EZB-Leitzins, HVPI, EUR/USD-Referenzkurs, Euroraum-Rendite | EZB (Data Portal, Website), Frankfurter-API (EZB-Kurse) | EZB / ESZB | **frei mit Quellenangabe** („Quelle: EZB-Statistiken“), Daten unverändert; gilt nicht für Daten Dritter |
-| Rendite Bundesanleihen 10J | Bundesbank (BBSIS) | Bundesbank / ESZB | **frei mit Quellenangabe** (ESZB-Regel) |
+| EZB-Leitzins, HVPI, EUR/USD-Referenzkurs | EZB (Data Portal: EXR, HICP – seit 2026 neuer Datenfluss HICP, ältere Werte aus ICP; Leitzinstabelle) | EZB / ESZB | **frei mit Quellenangabe** („Quelle: EZB-Statistiken“), Daten unverändert; gilt nicht für Daten Dritter |
+| Rendite Bundesanleihen 10J | Bundesbank (BBSIS, Zinsstrukturkurve 10 Jahre) | Bundesbank / ESZB | **frei mit Quellenangabe** (ESZB-Regel) |
 | Fed Funds, US-Renditen 2J/10J, US-VPI, Brent-Spot | FRED (St. Louis Fed) | Fed Board, US-Treasury, BLS, EIA (US-Behörden) | Die Ursprungsdaten der US-Behörden sind gemeinfrei; **FRED selbst** erlaubt aber nur nicht-kommerzielle Nutzung ohne Weiteres → besser direkt bei den Behörden abrufen (siehe unten) |
 | DAX, STOXX Europe 600 | Yahoo Finance | ISS STOXX (Deutsche Börse) | **Lizenz nötig**; DAX® und STOXX® sind eingetragene Marken |
 | S&P 500, Umsatz S&P 500 | Yahoo Finance | S&P Dow Jones Indices | **Lizenz nötig** (Vervielfältigung nur mit schriftlicher Erlaubnis) |

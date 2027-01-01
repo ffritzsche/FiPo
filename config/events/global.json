@@ -1556,14 +1556,6 @@
    ]
   },
   {
-   "id": "gold_5000_2026",
-   "date": "2026-01-26",
-   "level": 3,
-   "anchors": [
-    "gold"
-   ]
-  },
-  {
    "id": "gold_rekord_2026",
    "date": "2026-01-29",
    "level": 1,
@@ -1599,15 +1591,6 @@
    ]
   },
   {
-   "id": "oel_100_2026",
-   "date": "2026-03-12",
-   "level": 3,
-   "anchors": [
-    "oil",
-    "gold"
-   ]
-  },
-  {
    "id": "sp_tief_2026",
    "date": "2026-03-30",
    "level": 3,
@@ -1628,7 +1611,7 @@
   {
    "id": "us_infl_2026",
    "date": "2026-05-15",
-   "level": 2,
+   "level": 3,
    "anchors": [
     "us_cpi",
     "fed_rate"
@@ -1667,22 +1650,12 @@
   {
    "id": "ezb_2026_sep",
    "date": "2026-09-10",
-   "level": 1,
+   "level": 3,
    "anchors": [
     "ezb_rate",
     "bund_10y",
     "eur_usd"
    ]
-  },
-  {
-   "id": "bund_2026",
-   "date": "2026-09-15",
-   "level": 2,
-   "anchors": [
-    "bund_10y",
-    "ezb_rate"
-   ],
-   "precision": "month"
   },
   {
    "id": "fed_2026_sep",
@@ -1695,27 +1668,29 @@
    ]
   },
   {
-   "id": "sp_rekord_2026",
-   "date": "2026-10-06",
+   "id": "us_rendite_2026",
+   "date": "2026-10-01",
    "level": 2,
    "anchors": [
-    "sp500",
-    "nasdaq"
+    "us_10y",
+    "bund_10y",
+    "fed_rate"
    ]
   },
   {
    "id": "oel_okt_2026",
-   "date": "2026-10-20",
+   "date": "2026-10-02",
    "level": 2,
    "anchors": [
     "oil",
     "gold"
-   ]
+   ],
+   "precision": "month"
   },
   {
-   "id": "midterms_2026",
-   "date": "2026-11-04",
-   "level": 1,
+   "id": "sp_rekord_2026",
+   "date": "2026-10-06",
+   "level": 2,
    "anchors": [
     "sp500",
     "nasdaq"
@@ -1733,7 +1708,7 @@
   {
    "id": "anthropic_ipo_2026",
    "date": "2026-11-19",
-   "level": 2,
+   "level": 3,
    "anchors": [
     "nasdaq",
     "sp500"
@@ -1749,18 +1724,9 @@
    ]
   },
   {
-   "id": "euro_tief_2026",
-   "date": "2026-12-03",
-   "level": 2,
-   "anchors": [
-    "eur_usd",
-    "ezb_rate"
-   ]
-  },
-  {
    "id": "fed_2026_dez",
    "date": "2026-12-09",
-   "level": 1,
+   "level": 2,
    "anchors": [
     "fed_rate",
     "us_cpi"
@@ -1773,6 +1739,15 @@
    "anchors": [
     "ezb_rate",
     "eu_hicp"
+   ]
+  },
+  {
+   "id": "euro_tief_2026",
+   "date": "2026-12-30",
+   "level": 2,
+   "anchors": [
+    "eur_usd",
+    "ezb_rate"
    ]
   }
  ]

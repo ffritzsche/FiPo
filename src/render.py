@@ -90,8 +90,13 @@ class Poster:
         if self.st.date_end:
             self.t1 = pd.Timestamp(self.st.date_end)
         else:
-            self.t1 = max(self.data[c["key"]].index[-1] for c in self.shown
-                          if not c.get("step"))
+            # last trading day of the national index; step series (rates forward-filled to today,
+            # monthly inflation) must not stretch the time axis
+            ends = [self.data[c["key"]].index[-1] for c in self.shown if c["key"] == "national"]
+            if not ends:
+                ends = [self.data[c["key"]].index[-1] for c in self.shown
+                        if not c.get("step") and c["key"] not in ("ezb_rate", "fed_rate")]
+            self.t1 = max(ends)
         self.outer, self.hdr, self.tax, self.gap = 8 * s, 36 * s, 9 * s, 2 * s
         self.x0, self.x1 = 32 * s, self.W - 32 * s
         self.footer = self.plan_footer()
