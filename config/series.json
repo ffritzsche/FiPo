@@ -389,9 +389,9 @@
    "grid": true,
    "role": "red",
    "label": {
-    "date": "2016-09-01",
+    "date": "2010-03-01",
     "pos": "above",
-    "dy": 3
+    "dy": 1.2
    }
   },
   {

@@ -13,6 +13,7 @@ python src/main.py --format all       # A0, A1 und A2 -> output/*.pdf|png|svg
 python src/main.py --format A2 --only png
 python src/main.py --format A1 --event-lines all   # Variante mit Zeitlinien für alle Ereignisse
 python src/main.py --event-lines off               # ohne Zeitlinien
+python src/main.py --credits                       # mit Kurator-Nennung im Titelfeld (Text: ui.json "credits")
 pytest                                 # Tests
 ```
 

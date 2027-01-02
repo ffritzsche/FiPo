@@ -40,13 +40,14 @@ def _de_number(v, decimals):
 
 class Poster:
     def __init__(self, settings, fmt_name, fmt, ui, series_cfg, data, events, fonts, theme,
-                 event_lines="format", watermark=None):
+                 event_lines="format", watermark=None, credits=None):
         self.st, self.fmt_name, self.fmt = settings, fmt_name, fmt
         self.ui, self.cfg, self.data, self.events = ui, series_cfg, data, events
         self.fonts, self.th = fonts, theme
         self.s = float(fmt["scale"])
         self.W, self.H = float(fmt["width_mm"]), float(fmt["height_mm"])
         self.watermark = watermark
+        self.credits = settings.get("credits", False) if credits is None else credits
         enabled = settings.get("event_lines", {}).get("enabled", True)
         if event_lines == "off" or (event_lines == "format" and not enabled):
             self.lines_max = 0
@@ -532,7 +533,14 @@ class Poster:
         xs = xl + 6 * s + w_title + 5 * s
         self.ax.plot([xs, xs], [yt + 6 * s, yt + 19.5 * s], color=th["rule"], lw=0.3 * s * MM_TO_PT, zorder=7)
         self.T(xs + 5 * s, yt + 17.5 * s, ui["title_span"], "serif-bold", em_t, z=7)
-        self.T(xl + 6 * s, yt + 28.5 * s, ui["subtitle"], "italic", 3.5 * s, th["text_soft"], z=7)
+        if self.credits and ui.get("credits"):
+            # subtitle centred under the title, credits centred under the period
+            self.T(xl + 6 * s + w_title / 2, yt + 28.5 * s, ui["subtitle"], "italic", 3.5 * s, th["text_soft"],
+                   ha="center", z=7)
+            self.T(xs + 5 * s + w_span / 2, yt + 28.5 * s, ui["credits"], "italic", 3.5 * s, th["text_soft"],
+                   ha="center", z=7)
+        else:
+            self.T(xl + pw / 2, yt + 28.5 * s, ui["subtitle"], "italic", 3.5 * s, th["text_soft"], ha="center", z=7)
         lx, ly = self.x1 - 98 * s, yt + 8 * s
         rows = [("ma", ui.get("legend_ma", "")), ("event", ui.get("legend_event", "")),
                 ("crisis", ui.get("legend_crisis", "")), ("bold", ui.get("legend_bold", ""))]

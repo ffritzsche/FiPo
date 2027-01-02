@@ -46,5 +46,6 @@
   "enabled": true,
   "_doc": "senkrechte Zeitlinie je Ereignis; welche Level je Format: formats.json event_lines_max_level; CLI --event-lines off|all"
  },
- "_theme_doc": "white (Standard) oder paper (beige wie die Vorlage)"
+ "_theme_doc": "white (Standard) oder paper (beige wie die Vorlage)",
+ "credits": false
 }
