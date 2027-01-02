@@ -318,7 +318,7 @@ class Poster:
                 continue
             em = 2.9 * s
             color, _, _ = self.role(c.get("role", "ink"))
-            w = self.fonts.width(name, "bold", em) + 1.0 * s
+            w = self.fonts.width(name, "bolditalic", em) + 1.0 * s
             h = 1.1 * em
             date = pd.Timestamp(lab["date"])
             if date < self.t0 or date > self.t1:
@@ -338,7 +338,7 @@ class Poster:
             if res is None:
                 continue
             _, _, bx, by, w_, h_ = res
-            self.T(bx + 0.5 * s, by + 0.86 * h, name, "bold", em, color)
+            self.T(bx + 0.5 * s, by + 0.86 * h, name, "bolditalic", em, color)
             self.add_box(bx, by, bx + w_, by + h_, pad=0.6 * s)
 
     # ------------------------------------------------------------------ events

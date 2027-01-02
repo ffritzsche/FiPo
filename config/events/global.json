@@ -12,6 +12,16 @@
    ]
   },
   {
+   "id": "immobilien_2006",
+   "date": "2006-07-01",
+   "level": 2,
+   "anchors": [
+    "sp500",
+    "national"
+   ],
+   "precision": "mid"
+  },
+  {
    "id": "shanghai_2007",
    "date": "2007-02-27",
    "level": 3,
@@ -863,6 +873,16 @@
    ]
   },
   {
+   "id": "bund_null_2019",
+   "date": "2019-07-01",
+   "level": 2,
+   "anchors": [
+    "bund_10y",
+    "ezb_rate"
+   ],
+   "precision": "mid"
+  },
+  {
    "id": "fed_2019_jul",
    "date": "2019-07-31",
    "level": 2,
@@ -1402,6 +1422,16 @@
     "bund_10y",
     "eur_usd"
    ]
+  },
+  {
+   "id": "soft_landing_2024",
+   "date": "2024-07-01",
+   "level": 2,
+   "anchors": [
+    "us_cpi",
+    "fed_rate"
+   ],
+   "precision": "mid"
   },
   {
    "id": "carry_2024",
