@@ -237,10 +237,22 @@ class Poster:
             ticks = c.get("ticks", [])
             axis = c.get("axis")
             if c.get("grid"):
+                # "grid": true  -> full grid inside the series' band
+                # "grid": "free" -> dotted grid only where no other grid of the block is drawn yet
+                #                  (e.g. S&P 500 / Nasdaq above the end of the DAX grid)
+                covered = self.grid_cover.setdefault(c["block"], [])
+                free_only = c["grid"] == "free"
                 for t in ticks:
                     y = float(f(t))
-                    if lo_y < y < hi_y:
-                        self.ax.plot([self.x0, self.x1], [y, y], color=th["grid"], lw=0.09 * s * MM_TO_PT, zorder=3)
+                    if not (lo_y < y < hi_y):
+                        continue
+                    if free_only and any(a - 2.0 * s <= y <= b + 2.0 * s for a, b in covered):
+                        continue
+                    ln, = self.ax.plot([self.x0, self.x1], [y, y], color=th["grid_free" if free_only else "grid"],
+                                       lw=(0.13 if free_only else 0.09) * s * MM_TO_PT, zorder=3)
+                    if free_only:
+                        ln.set_dashes([3.0, 2.0])
+                covered.append((d["ytop"], d["ybot"]))
             if axis:
                 side, col = axis["side"], axis.get("col", 0)
                 xl = (self.x0 - 1.4 * s - col * col_w) if side == "left" else (self.x1 + 1.4 * s + col * col_w)
@@ -658,6 +670,7 @@ class Poster:
         self.cocc = Occupancy(self.x0, self.y0, self.x1, self.y1, cell=0.5)
         self.boxes, self.leaders, self.placed = [], [], []
         self.zero_done = set()
+        self.grid_cover = {}
         self.draw_time_axes()
         self.draw_crisis()
         self.draw_axes_and_curves()

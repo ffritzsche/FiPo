@@ -38,6 +38,7 @@ THEMES = {
         "ma_lw": 0.13,
         "title_font": "serif-bold",
         "zero": "#6F6753",
+        "grid_free": "#B8AD8E",
         "zero_lw": 0.22,
     },
 }
@@ -53,6 +54,7 @@ THEMES["white"] = dict(THEMES["paper"], **{
     "ma_color": "#A3A39A",
     "target": "#86867C",
     "zero": "#5E5E56",
+    "grid_free": "#AEAEA5",
 })
 
 

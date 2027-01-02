@@ -1,5 +1,5 @@
 {
- "_doc": "Blöcke (von oben nach unten) und Reihen. level: 1 = unverzichtbar, 2 = wichtig, 3 = Detail. band = vertikaler Anteil des Blocks, in den die Reihe skaliert wird (überlagerte Reihen mit eigener Skala am Rand wie in der Vorlage). role: Linienstil aus dem Theme. axis: side left/right, col 0 = am Plotrand, 1 = weiter außen; grid = Rasterlinien über die volle Breite. label: direkte Beschriftung auf der Kurve (date, pos above/below, dy in mm bei Maßstab A1). enabled:false blendet eine Reihe dauerhaft aus. step: Monatswerte als Treppe. target_line: gestrichelte Ziellinie (z. B. 2-%-Inflationsziel). fill_negative: Fläche unter null einfärben (Inversion). Achsenbeschriftung und Raster gelten nur innerhalb des eigenen Bandes, so können mehrere Skalen übereinander in einem Block stehen.",
+ "_doc": "Blöcke (von oben nach unten) und Reihen. level: 1 = unverzichtbar, 2 = wichtig, 3 = Detail. band = vertikaler Anteil des Blocks, in den die Reihe skaliert wird (überlagerte Reihen mit eigener Skala am Rand wie in der Vorlage). role: Linienstil aus dem Theme. axis: side left/right, col 0 = am Plotrand, 1 = weiter außen; grid = Rasterlinien über die volle Breite. label: direkte Beschriftung auf der Kurve (date, pos above/below, dy in mm bei Maßstab A1). enabled:false blendet eine Reihe dauerhaft aus. step: Monatswerte als Treppe. target_line: gestrichelte Ziellinie (z. B. 2-%-Inflationsziel). fill_negative: Fläche unter null einfärben (Inversion). Achsenbeschriftung und Raster gelten nur innerhalb des eigenen Bandes, so können mehrere Skalen übereinander in einem Block stehen. grid: true = Raster im eigenen Band; \"free\" = gepunktetes Raster nur dort, wo im Block noch kein Raster liegt (S&P 500/Nasdaq oberhalb des DAX-Rasters).",
  "blocks": [
   {
    "id": "equity",
@@ -88,7 +88,8 @@
     "date": "2011-03-01",
     "pos": "above",
     "dy": 4
-   }
+   },
+   "grid": "free"
   },
   {
    "key": "nasdaq",
@@ -115,7 +116,8 @@
     "date": "2013-03-01",
     "pos": "above",
     "dy": 4
-   }
+   },
+   "grid": "free"
   },
   {
    "key": "eurostoxx600",
