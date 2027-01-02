@@ -40,7 +40,7 @@ def _de_number(v, decimals):
 
 class Poster:
     def __init__(self, settings, fmt_name, fmt, ui, series_cfg, data, events, fonts, theme,
-                 event_lines="format", watermark=None, credits=None):
+                 event_lines="format", watermark=None, credits=None, brackets=None):
         self.st, self.fmt_name, self.fmt = settings, fmt_name, fmt
         self.ui, self.cfg, self.data, self.events = ui, series_cfg, data, events
         self.fonts, self.th = fonts, theme
@@ -48,6 +48,7 @@ class Poster:
         self.W, self.H = float(fmt["width_mm"]), float(fmt["height_mm"])
         self.watermark = watermark
         self.credits = settings.get("credits", False) if credits is None else credits
+        self.brackets = settings.get("event_brackets", False) if brackets is None else brackets
         enabled = settings.get("event_lines", {}).get("enabled", True)
         if event_lines == "off" or (event_lines == "format" and not enabled):
             self.lines_max = 0
@@ -458,6 +459,8 @@ class Poster:
                 else:
                     self.T(bx + pad, yb, line, style, em, self.th["text"])
             self.add_box(bx, by, bx + w, by + h, pad=0.8 * s)
+            if self.brackets:
+                self.draw_bracket(px, py, bx, by, w, h)
             self.placed.append({"ev": ev, "key": key, "block": d["cfg"]["block"], "ax": ax_, "ay": ay_,
                                 "color": color, "level": ev.level})
 
@@ -489,6 +492,33 @@ class Poster:
             if ok and (best is None or cost_ + pen < best[0]):
                 best = (cost_ + pen, lines, bx, by, w, h, key, ax_, ay_, pos, end)
         return best, fallback
+
+    def draw_bracket(self, px, py, bx, by, w, h):
+        """Thin partial frame on the side of the text box where the leader arrives
+        ([ or ] on a side, a top/bottom rule with end ticks, an L at a corner)."""
+        s = self.s
+        eps = 0.05 * s
+        tick = min(1.4 * s, 0.4 * h)
+        on_l, on_r = abs(px - bx) < eps, abs(px - (bx + w)) < eps
+        on_t, on_b = abs(py - by) < eps, abs(py - (by + h)) < eps
+        segs = []
+        if (on_l or on_r) and (on_t or on_b):                 # corner: L-shape
+            xe = bx if on_l else bx + w
+            ye = by if on_t else by + h
+            run = min(0.4 * w, 12 * s) * (1 if on_l else -1)
+            segs += [[(xe, by), (xe, by + h)], [(xe, ye), (xe + run, ye)]]
+        elif on_l or on_r:                                     # side: [ or ]
+            xe = bx if on_l else bx + w
+            t = tick if on_l else -tick
+            segs += [[(xe + t, by), (xe, by), (xe, by + h), (xe + t, by + h)]]
+        else:                                                  # top or bottom: rule with end ticks
+            ye = by if on_t else by + h
+            t = tick if on_t else -tick
+            segs += [[(bx, ye + t), (bx, ye), (bx + w, ye), (bx + w, ye + t)]]
+        for pts in segs:
+            xs, ys = zip(*pts)
+            self.ax.plot(xs, ys, color=self.th["leader"], lw=self.th.get("bracket_lw", 0.14) * s * MM_TO_PT,
+                         zorder=6, solid_joinstyle="miter", solid_capstyle="butt")
 
     def count_crossings(self):
         n = 0

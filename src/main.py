@@ -30,6 +30,8 @@ def parse_args(argv):
                    help="vertical event lines: as configured per format (default), off, or for all events")
     p.add_argument("--watermark", help="diagonal watermark text (e.g. for previews with test data)")
     p.add_argument("--suffix", default=None, help="file name suffix")
+    p.add_argument("--brackets", choices=["on", "off"], default=None,
+                   help="thin partial frame at the side of each event text where its leader arrives")
     p.add_argument("--credits", action="store_true", default=None,
                    help="show the curator credit under the period in the title plaque (text: ui.json 'credits')")
     return p.parse_args(argv)
@@ -70,7 +72,8 @@ def main(argv=None):
             raise SystemExit("unknown format {}; available: {}".format(name, ", ".join(formats)))
         print("[plot] {} ({}, {}) ...".format(name, settings.national_name, settings.locale))
         poster = Poster(settings, name, formats[name], ui, series_cfg, data, events, fonts, theme,
-                        event_lines=args.event_lines, watermark=args.watermark, credits=args.credits)
+                        event_lines=args.event_lines, watermark=args.watermark, credits=args.credits,
+                        brackets=None if args.brackets is None else args.brackets == "on")
         fig, rep = poster.build()
         suffix = args.suffix if args.suffix is not None else ("_alle-linien" if args.event_lines == "all" else "")
         paths = export(fig, settings, name, formats[name], settings.output_dir, suffix)
