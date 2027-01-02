@@ -248,10 +248,10 @@ class Poster:
                         continue
                     if free_only and any(a - 2.0 * s <= y <= b + 2.0 * s for a, b in covered):
                         continue
-                    ln, = self.ax.plot([self.x0, self.x1], [y, y], color=th["grid_free" if free_only else "grid"],
-                                       lw=(0.13 if free_only else 0.09) * s * MM_TO_PT, zorder=3)
-                    if free_only:
-                        ln.set_dashes([3.0, 2.0])
+                    # drawn after the texts are placed, with gaps behind every text box
+                    self.grid_lines.append((y, th["grid_free" if free_only else "grid"],
+                                            (0.13 if free_only else 0.09) * s * MM_TO_PT,
+                                            [3.0, 2.0] if free_only else None))
                 covered.append((d["ytop"], d["ybot"]))
             if axis:
                 side, col = axis["side"], axis.get("col", 0)
@@ -497,6 +497,23 @@ class Poster:
                 n += 1
         return n
 
+    def draw_grid_lines(self):
+        """Horizontal grid lines, interrupted behind text boxes so they never run through text."""
+        s = self.s
+        for y, color, lw, dashes in self.grid_lines:
+            cuts = sorted((bx0 - 0.4 * s, bx1 + 0.4 * s) for bx0, by0, bx1, by1 in self.boxes
+                          if by0 - 0.3 * s <= y <= by1 + 0.3 * s)
+            x = self.x0
+            for a, b in cuts + [(self.x1, self.x1)]:
+                if a > x:
+                    ln, = self.ax.plot([x, min(a, self.x1)], [y, y], color=color, lw=lw, zorder=3,
+                                       solid_capstyle="butt")
+                    if dashes:
+                        ln.set_dashes(dashes)
+                x = max(x, b)
+                if x >= self.x1:
+                    break
+
     def draw_event_lines(self):
         """Vertical time line per event: strong near its anchor point, faint elsewhere."""
         if self.lines_max <= 0:
@@ -671,12 +688,14 @@ class Poster:
         self.boxes, self.leaders, self.placed = [], [], []
         self.zero_done = set()
         self.grid_cover = {}
+        self.grid_lines = []
         self.draw_time_axes()
         self.draw_crisis()
         self.draw_axes_and_curves()
         self.draw_series_labels()
         self.place_events()
         self.draw_event_lines()
+        self.draw_grid_lines()
         self.draw_header()
         self.draw_footer()
         self.draw_watermark()
