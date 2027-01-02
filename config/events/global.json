@@ -555,6 +555,15 @@
    ]
   },
   {
+   "id": "fracking_2014",
+   "date": "2014-07-01",
+   "level": 2,
+   "anchors": [
+    "oil"
+   ],
+   "precision": "mid"
+  },
+  {
    "id": "ezb_005_2014",
    "date": "2014-09-04",
    "level": 3,
@@ -687,6 +696,15 @@
    ]
   },
   {
+   "id": "us_infl_2016",
+   "date": "2016-07-01",
+   "level": 3,
+   "anchors": [
+    "us_cpi"
+   ],
+   "precision": "mid"
+  },
+  {
    "id": "trump_2016",
    "date": "2016-11-08",
    "level": 1,
@@ -716,6 +734,15 @@
    ]
   },
   {
+   "id": "eu_infl_2017",
+   "date": "2017-01-01",
+   "level": 3,
+   "anchors": [
+    "eu_hicp"
+   ],
+   "precision": "turn"
+  },
+  {
    "id": "macron_2017",
    "date": "2017-05-07",
    "level": 3,
@@ -723,6 +750,17 @@
     "eur_usd",
     "ezb_rate"
    ]
+  },
+  {
+   "id": "aufschwung_2017",
+   "date": "2017-07-01",
+   "level": 2,
+   "anchors": [
+    "sp500",
+    "national",
+    "nasdaq"
+   ],
+   "precision": "mid"
   },
   {
    "id": "ezb_taper_2017",
@@ -750,6 +788,16 @@
     "sp500",
     "nasdaq"
    ]
+  },
+  {
+   "id": "phillips_2018",
+   "date": "2018-01-01",
+   "level": 3,
+   "anchors": [
+    "us_cpi",
+    "eu_hicp"
+   ],
+   "precision": "turn"
   },
   {
    "id": "volmageddon_2018",

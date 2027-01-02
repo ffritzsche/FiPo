@@ -257,7 +257,8 @@ class Poster:
                             self.ax.plot([xt, xt + sg * 1.0 * s], [y, y], color=color, lw=0.18 * s * MM_TO_PT, zorder=7)
                 tag = self.ui.get("tags", {}).get(key)
                 if tag and vis:
-                    self.T(xl, min(vis) - 2.9 * s, tag, "bold", 2.2 * s, color, ha=ha)
+                    # keep the unit tag clear of the block separator above
+                    self.T(xl, max(min(vis) - 2.9 * s, by0 + 3.2 * s), tag, "bold", 2.2 * s, color, ha=ha)
             if c.get("ma200"):
                 ma = d["full"].rolling(200, min_periods=200).mean()
                 ma = ma[(ma.index >= self.t0) & (ma.index <= self.t1)]
@@ -284,9 +285,15 @@ class Poster:
                     ln.set_dashes(list(dash))
                 self.occ.mark_polyline(d["x"], d["y"], 1.1 * s)
                 self.cocc.mark_polyline(d["x"], d["y"], 0.3 * s)
-            if c.get("zero_line"):
+            rng = c.get("range") or [0, 0]
+            if rng[0] < 0 < rng[1] and key not in self.zero_done:
+                # one clearly visible zero line per band (inflation, rates, yield curve)
                 yz = float(f(0.0))
-                self.ax.plot([self.x0, self.x1], [yz, yz], color=color, lw=0.12 * s * MM_TO_PT, zorder=3, ls=(0, (3, 2)))
+                if lo_y < yz < hi_y:
+                    self.ax.plot([self.x0, self.x1], [yz, yz], color=th["zero"], lw=th["zero_lw"] * s * MM_TO_PT,
+                                 zorder=3.5)
+                    self.zero_done |= {k for k, dd in self.S.items()
+                                       if dd["cfg"]["block"] == c["block"] and dd["cfg"].get("band") == c.get("band")}
             if c.get("fill_negative"):
                 yz = float(f(0.0))
                 neg = d["y"] > yz
@@ -347,7 +354,7 @@ class Poster:
             out.append((len(out), rank, key, self.xd(ev.date), y))
         return out
 
-    def leader_ok(self, ax_, ay_, bx, by, w, h):
+    def leader_ok(self, ax_, ay_, bx, by, w, h, strict=True):
         """(valid, penalty, end point) for the leader from anchor to box."""
         s = self.s
         px, py = nearest_point_on_box(ax_, ay_, bx, by, w, h)
@@ -356,7 +363,9 @@ class Poster:
         if segments_cross(self.leaders, ax_, ay_, px, py):
             return False, 0.0, (px, py)
         if self.tocc.hits_along(ax_, ay_, px, py, skip_start=0.3 * s, skip_end=0.3 * s):
-            return False, 0.0, (px, py)
+            if strict:
+                return False, 0.0, (px, py)
+            return True, 40.0 * s, (px, py)   # lenient: may touch a text box, never another leader
         hits = self.cocc.hits_along(ax_, ay_, px, py, skip_start=1.6 * s, skip_end=0.3 * s)
         return True, hits * CURVE_CROSS_PENALTY * s, (px, py)
 
@@ -407,6 +416,8 @@ class Poster:
                 cands.sort(key=lambda c: c[0])
                 best, fb2 = self.choose(cands)
                 fallback = fallback or fb2
+            if best is None and ev.level == 1:
+                best, _fb = self.choose(self.collect_candidates(opts, variants, 400), strict=False)
             if best is None and ev.level == 1 and fallback is not None:
                 # essential texts are never dropped; accept the cheapest position
                 best = fallback
@@ -454,12 +465,12 @@ class Poster:
         cands.sort(key=lambda c: c[0])
         return cands
 
-    def choose(self, cands):
+    def choose(self, cands, strict=True):
         best, fallback = None, None
         for cost_, lines, bx, by, w, h, key, ax_, ay_, pos in cands:
             if best is not None and cost_ >= best[0]:
                 break
-            ok, pen, end = self.leader_ok(ax_, ay_, bx, by, w, h)
+            ok, pen, end = self.leader_ok(ax_, ay_, bx, by, w, h, strict)
             if fallback is None:
                 fallback = (cost_ + 100, lines, bx, by, w, h, key, ax_, ay_, pos, end)
             if ok and (best is None or cost_ + pen < best[0]):
@@ -482,7 +493,7 @@ class Poster:
         ys = np.arange(self.y0, self.y1, step)
         segs, cols, widths = [], [], []
         for p in self.placed:
-            if p["level"] > self.lines_max:
+            if p["level"] > self.lines_max or p["ev"].precision not in ("day", "month"):
                 continue
             x = p["ax"]
             keep = np.ones(len(ys), dtype=bool)
@@ -506,13 +517,14 @@ class Poster:
     # ------------------------------------------------------------------ header / footer
     def draw_header(self):
         s, th, ui = self.s, self.th, self.ui
-        xl, yt = 6 * s, self.outer
+        yt = self.outer
         em_t = 13.5 * s
         w_title = self.fonts.width(ui["title"], "serif-bold", em_t)
         w_span = self.fonts.width(ui["title_span"], "serif-bold", em_t)
         w_sub = self.fonts.width(ui["subtitle"], "italic", 3.5 * s)
         inner = max(w_title + 10 * s + w_span, w_sub)
         pw, ph = inner + 12 * s, self.hdr
+        xl = (self.W - pw) / 2          # title plaque centred on the sheet
         self.ax.add_patch(Rectangle((xl, yt), pw, ph, fc=th["plaque_bg"], ec=th["rule"], lw=0.5 * s * MM_TO_PT, zorder=6))
         self.ax.add_patch(Rectangle((xl + 1.6 * s, yt + 1.6 * s), pw - 3.2 * s, ph - 3.2 * s, fill=False, ec=th["rule"],
                                     lw=0.18 * s * MM_TO_PT, zorder=6))
@@ -637,6 +649,7 @@ class Poster:
         self.tocc = Occupancy(self.x0, self.y0, self.x1, self.y1, cell=0.5)
         self.cocc = Occupancy(self.x0, self.y0, self.x1, self.y1, cell=0.5)
         self.boxes, self.leaders, self.placed = [], [], []
+        self.zero_done = set()
         self.draw_time_axes()
         self.draw_crisis()
         self.draw_axes_and_curves()

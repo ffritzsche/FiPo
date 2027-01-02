@@ -37,8 +37,23 @@ THEMES = {
         "event_line_falloff": 18.0,
         "ma_lw": 0.13,
         "title_font": "serif-bold",
+        "zero": "#6F6753",
+        "zero_lw": 0.22,
     },
 }
+
+# default: white paper, otherwise identical to the reference look
+THEMES["white"] = dict(THEMES["paper"], **{
+    "bg": "#FFFFFF",
+    "plaque_bg": "#F1F1EE",
+    "band": "#EEEEEA",
+    "grid": "#D2D2CC",
+    "year_line": "#E2E2DD",
+    "year_line_major": "#C4C4BC",
+    "ma_color": "#A3A39A",
+    "target": "#86867C",
+    "zero": "#5E5E56",
+})
 
 
 def get_theme(name):

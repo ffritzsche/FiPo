@@ -80,7 +80,14 @@ def load_events(settings):
 
 
 def format_date(ev, ui):
+    """day: 5.6.2014 · month: Juni 2014 · year/early/mid/late/turn: periods without a concrete date
+    (labels from ui.json period_labels, e.g. 'Mitte 2017', 'Jahreswende 2016/17')."""
     d = ev.date
+    labels = ui.get("period_labels", {})
+    if ev.precision in labels:
+        # "turn": the date is 1 January of the later year (2017-01-01 -> "Jahreswende 2016/17")
+        y = d.year - 1 if ev.precision == "turn" else d.year
+        return labels[ev.precision].format(y=y, y2=str(y + 1)[-2:])
     if ev.precision == "month":
         return "{} {}".format(ui["months"][d.month - 1], d.year)
     return "{}.{}.{}".format(d.day, d.month, d.year)

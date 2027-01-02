@@ -43,6 +43,8 @@ Das Level bestimmt außerdem Schriftgröße/Fettdruck (Level 1 fett) und die Pla
   Rot = Euroraum, Schwarz = USA; Rendite gestrichelt. Bitcoin ist deaktiviert (`"enabled": false` in `series.json`).
 * **Glossar** im Fuß: `config/i18n/de/glossary.json`; es erscheinen nur Begriffe, die in den gezeigten Texten vorkommen.
 
+* **Ereignisse ohne Stichtag** (Trends): `precision` `year`, `early`, `mid`, `late` oder `turn` (Jahreswende; Datum = 1. Januar des späteren Jahres) – Beschriftung z. B. „Mitte 2017“, ohne senkrechte Zeitlinie.
+
 ## Konfiguration
 
 | Datei | Inhalt |
@@ -66,7 +68,7 @@ Das Level bestimmt außerdem Schriftgröße/Fettdruck (Level 1 fett) und die Pla
 * `src/layout.py` – Textmessung/Umbruch mit gebündelten Liberation-Fonts (OFL), Belegungsraster mit
   Summed-Area-Table, Platzierung: nächster freier Platz zum Ankerpunkt, Verbindungslinie + Punkt.
 * `src/render.py` – Zeichnung in mm-Koordinaten (1 Einheit = 1 mm), Maßstab pro Format.
-* `src/theme.py` – Farben und Linienstile (Standard: `paper`, der Referenzlook).
+* `src/theme.py` – Farben und Linienstile: Standard `white`, beige Variante wie die Vorlage mit `--theme paper`.
 
 ## Hinweise
 

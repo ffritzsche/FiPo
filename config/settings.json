@@ -2,7 +2,7 @@
  "locale": "de",
  "national_index": "dax",
  "format": "A1",
- "theme": "paper",
+ "theme": "white",
  "data_dir": "data",
  "output_dir": "output",
  "date_start": "2006-01-03",
@@ -45,5 +45,6 @@
  "event_lines": {
   "enabled": true,
   "_doc": "senkrechte Zeitlinie je Ereignis; welche Level je Format: formats.json event_lines_max_level; CLI --event-lines off|all"
- }
+ },
+ "_theme_doc": "white (Standard) oder paper (beige wie die Vorlage)"
 }
