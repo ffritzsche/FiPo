@@ -36,6 +36,7 @@ Das Level bestimmt außerdem Schriftgröße/Fettdruck (Level 1 fett) und die Pla
   dauerhaft abschalten mit `"event_lines": {"enabled": false}` in `settings.json`.
 * **Ausweich-Graphen:** Jedes Ereignis hat eine Liste möglicher Kurven (`anchors`, bevorzugte zuerst). Der Solver
   wählt die Kurve, an der der Text nah und ohne Gedränge Platz findet (Malus je Ausweichrang und je Nachbartext).
+* **Textklammern:** Ein dünner Teilrahmen markiert die Seite der Textbox, an der die Verbindungslinie ankommt ([ ] an einer Seite, Linie mit Endhaken oben/unten, L-Form an einer Ecke). Schalter `"event_brackets"` in `settings.json` (Standard an), `--brackets on|off`.
 * **Verbindungslinien kreuzen sich nicht** und laufen nicht durch Texte; das Kreuzen fremder Kurven wird vermieden.
   Findet ein Detail-Ereignis (Level 3, auf A2 auch Level 2) keinen sauberen Platz, entfällt es und wird in der
   Konsole unter `UNPLACED` gemeldet; Level 1 wird immer gesetzt.
