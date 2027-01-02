@@ -1523,7 +1523,8 @@
    "level": 2,
    "anchors": [
     "nasdaq",
-    "sp500"
+    "sp500",
+    "eurostoxx600"
    ]
   },
   {
@@ -1630,7 +1631,8 @@
    "level": 3,
    "anchors": [
     "sp500",
-    "nasdaq"
+    "nasdaq",
+    "eurostoxx600"
    ]
   },
   {
@@ -1798,7 +1800,8 @@
    "level": 2,
    "anchors": [
     "nasdaq",
-    "sp500"
+    "sp500",
+    "eurostoxx600"
    ]
   },
   {

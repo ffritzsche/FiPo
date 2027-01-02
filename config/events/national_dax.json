@@ -1,5 +1,5 @@
 {
- "_doc": "Ereignisse des nationalen Index (immer an dessen Kurve verankert). Gleiche Level-Logik wie global.json. Texte in i18n/<sprache>/national_dax.json.",
+ "_doc": "Ereignisse des nationalen Index (immer an dessen Kurve verankert). Gleiche Level-Logik wie global.json. Texte in i18n/<sprache>/national_dax.json. Optional anchors: Ausweich-Kurven (z. B. eurostoxx600), Standard ist die Kurve des nationalen Index.",
  "events": [
   {
    "id": "dax_6000_2006",
@@ -159,7 +159,11 @@
   {
    "id": "dax_iran_2026",
    "date": "2026-03-27",
-   "level": 2
+   "level": 2,
+   "anchors": [
+    "national",
+    "eurostoxx600"
+   ]
   },
   {
    "id": "dax_27000_2026",

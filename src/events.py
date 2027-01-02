@@ -73,7 +73,7 @@ def load_events(settings):
                       file=sys.stderr)
                 continue
             ev = Event(raw, text, national)
-            if national:
+            if national and not raw.get("anchors"):
                 ev.anchor, ev.anchor_alt = "national", []
             out.append(ev)
     return out
