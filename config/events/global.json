@@ -1802,22 +1802,16 @@
    ]
   },
   {
-   "id": "fed_2026_dez",
+   "id": "notenbanken_dez_2026",
    "date": "2026-12-09",
-   "level": 2,
-   "anchors": [
-    "fed_rate",
-    "us_cpi"
-   ]
-  },
-  {
-   "id": "ezb_2026_dez",
-   "date": "2026-12-17",
    "level": 1,
    "anchors": [
+    "fed_rate",
     "ezb_rate",
+    "us_cpi",
     "eu_hicp"
-   ]
+   ],
+   "precision": "month"
   },
   {
    "id": "euro_tief_2026",

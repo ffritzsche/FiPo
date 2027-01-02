@@ -30,6 +30,9 @@ ALT_PENALTY = 6.0       # mm @A1 per rank of an alternative anchor curve
 DENSITY_PENALTY = 2.5   # mm @A1 per text already anchored nearby in the same block
 DENSITY_WINDOW = 22.0   # mm @A1 (horizontal half width)
 CURVE_CROSS_PENALTY = 2.0
+BOX_GAP = 1.6            # mm @A1: minimum free space around every text box
+LEADER_CLEARANCE = 1.0   # mm @A1: text boxes keep this distance from foreign leader lines
+MAX_LEADER = 55.0        # mm @A1: longest leader for level-2/3 texts (level 1 is always placed)
 MAX_DETAIL_DIST = 45.0   # mm @A1: level-3 texts further away from their curve are dropped
 
 
@@ -72,11 +75,20 @@ class Poster:
         t = (pd.Timestamp(date) - self.t0).total_seconds() / (self.t1 - self.t0).total_seconds()
         return self.x0 + t * (self.x1 - self.x0)
 
-    def add_box(self, x0, y0, x1, y1, pad):
-        """Register a text box: blocks placement, leaders and event lines."""
+    def add_box(self, x0, y0, x1, y1, pad, backdrop=True):
+        """Register a text box: blocks placement, leaders and event lines. With ``backdrop`` the box
+        gets an opaque paper-coloured background (tinted inside crisis phases), so no grid, year,
+        zero, target, 200-day or event line ever runs through a text. Curves never lie below a box."""
         self.occ.mark_rect(x0, y0, x1, y1, pad=pad)
         self.tocc.mark_rect(x0, y0, x1, y1, pad=0.2 * self.s)
         self.boxes.append((x0, y0, x1, y1))
+        if backdrop:
+            self.ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc=self.th["bg"], ec="none", zorder=4.9))
+            for xa, xb in self.crisis_x:
+                a, b = max(x0, xa), min(x1, xb)
+                if b > a:
+                    self.ax.add_patch(Rectangle((a, y0), b - a, y1 - y0, fc=self.th["band"], ec="none",
+                                                zorder=4.91))
 
     # ------------------------------------------------------------------ geometry
     def eligible_events(self):
@@ -215,6 +227,7 @@ class Poster:
             if b < self.t0 or a > self.t1:
                 continue
             xa, xb = self.xd(max(a, self.t0)), self.xd(min(b, self.t1))
+            self.crisis_x.append((xa, xb))
             self.ax.add_patch(Rectangle((xa, self.y0), xb - xa, self.y1 - self.y0, fc=self.th["band"], ec="none", zorder=1))
             label = self.ui.get("crisis", {}).get(band["label_key"], "")
             if label:
@@ -223,7 +236,8 @@ class Poster:
                 xc = (xa + xb) / 2
                 self.T(xc + em * 0.35, self.y0 + 1.5 * s, label, "bold", em, self.th["text_soft"], ha="center",
                        rot=90, va="top")
-                self.add_box(xc - em * 0.6, self.y0, xc + em * 0.6, self.y0 + 1.5 * s + ln, pad=0.5 * s)
+                self.add_box(xc - em * 0.6, self.y0, xc + em * 0.6, self.y0 + 1.5 * s + ln, pad=0.5 * s,
+                             backdrop=False)
 
     # ------------------------------------------------------------------ drawing: series
     def draw_axes_and_curves(self):
@@ -353,7 +367,7 @@ class Poster:
                 continue
             _, _, bx, by, w_, h_ = res
             self.T(bx + 0.5 * s, by + 0.86 * h, name, "bolditalic", em, color)
-            self.add_box(bx, by, bx + w_, by + h_, pad=0.6 * s)
+            self.add_box(bx, by, bx + w_, by + h_, pad=BOX_GAP * s)
 
     # ------------------------------------------------------------------ events
     def anchor_options(self, ev):
@@ -368,10 +382,12 @@ class Poster:
             out.append((len(out), rank, key, self.xd(ev.date), y))
         return out
 
-    def leader_ok(self, ax_, ay_, bx, by, w, h, strict=True):
+    def leader_ok(self, ax_, ay_, bx, by, w, h, strict=True, max_len=None):
         """(valid, penalty, end point) for the leader from anchor to box."""
         s = self.s
         px, py = nearest_point_on_box(ax_, ay_, bx, by, w, h)
+        if max_len is not None and math.hypot(px - ax_, py - ay_) > max_len:
+            return False, 0.0, (px, py)
         if math.hypot(px - ax_, py - ay_) <= 1.2 * s:
             return True, 0.0, (px, py)
         if segments_cross(self.leaders, ax_, ay_, px, py):
@@ -415,9 +431,10 @@ class Poster:
                 variants.append((widest + 2 * pad, len(lines) * lh + 2 * pad, lines))
 
             best = None
+            max_len = None if ev.level == 1 else MAX_LEADER * s
             for k in (30, 400):
                 cands = self.collect_candidates(opts, variants, k)
-                best, fallback = self.choose(cands)
+                best, fallback = self.choose(cands, max_len=max_len)
                 if best is not None:
                     break
             if best is None and ev.level < 3:
@@ -428,7 +445,7 @@ class Poster:
                     variants, wide, lambda bx0, by0, w, h, ax_=ax_, ay_=ay_:
                     nearest_point_distance(bx0, by0, w, h, ax_, ay_) + 30.0, k=400)]
                 cands.sort(key=lambda c: c[0])
-                best, fb2 = self.choose(cands)
+                best, fb2 = self.choose(cands, max_len=max_len)
                 fallback = fallback or fb2
             if best is None and ev.level == 1:
                 best, _fb = self.choose(self.collect_candidates(opts, variants, 400), strict=False)
@@ -447,7 +464,7 @@ class Poster:
             color, _, _ = self.role(d["cfg"].get("role", "ink"))
             if math.hypot(px - ax_, py - ay_) > 1.2 * s:
                 self.ax.plot([ax_, px], [ay_, py], color=self.th["leader"], lw=0.11 * s * MM_TO_PT, zorder=6)
-                self.occ.mark_polyline([ax_, px], [ay_, py], 0.4 * s)
+                self.occ.mark_polyline([ax_, px], [ay_, py], LEADER_CLEARANCE * s)
                 self.tocc.mark_polyline([ax_, px], [ay_, py], 0.25 * s)
                 self.leaders.append((ax_, ay_, px, py))
             self.ax.add_patch(Circle((ax_, ay_), 0.62 * s, fc=color, ec=self.th["bg"], lw=0.08 * s * MM_TO_PT, zorder=7))
@@ -458,10 +475,11 @@ class Poster:
                     self.T(bx + pad + dw, yb, line, style, em, self.th["text"])
                 else:
                     self.T(bx + pad, yb, line, style, em, self.th["text"])
-            self.add_box(bx, by, bx + w, by + h, pad=0.8 * s)
+            self.add_box(bx, by, bx + w, by + h, pad=BOX_GAP * s)
             if self.brackets:
                 self.draw_bracket(px, py, bx, by, w, h)
             self.placed.append({"ev": ev, "key": key, "block": d["cfg"]["block"], "ax": ax_, "ay": ay_,
+                                "box": (bx, by, bx + w, by + h), "lines": lines, "end": (px, py),
                                 "color": color, "level": ev.level})
 
     def collect_candidates(self, opts, variants, k):
@@ -481,12 +499,12 @@ class Poster:
         cands.sort(key=lambda c: c[0])
         return cands
 
-    def choose(self, cands, strict=True):
+    def choose(self, cands, strict=True, max_len=None):
         best, fallback = None, None
         for cost_, lines, bx, by, w, h, key, ax_, ay_, pos in cands:
             if best is not None and cost_ >= best[0]:
                 break
-            ok, pen, end = self.leader_ok(ax_, ay_, bx, by, w, h, strict)
+            ok, pen, end = self.leader_ok(ax_, ay_, bx, by, w, h, strict, max_len)
             if fallback is None:
                 fallback = (cost_ + 100, lines, bx, by, w, h, key, ax_, ay_, pos, end)
             if ok and (best is None or cost_ + pen < best[0]):
@@ -716,6 +734,7 @@ class Poster:
         self.tocc = Occupancy(self.x0, self.y0, self.x1, self.y1, cell=0.5)
         self.cocc = Occupancy(self.x0, self.y0, self.x1, self.y1, cell=0.5)
         self.boxes, self.leaders, self.placed = [], [], []
+        self.crisis_x = []
         self.zero_done = set()
         self.grid_cover = {}
         self.grid_lines = []
